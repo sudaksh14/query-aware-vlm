@@ -1,0 +1,13 @@
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "ssa": "none", "out": "results/20261210_114137/memfit_15W_none.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.69788416, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip", "allocated_gb": 0.607020032, "reserved_gb": 0.610271232, "peak_gb": 0.607020032, "free_gb": 5.202419712, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.061300224, "reserved_gb": 4.682940416, "peak_gb": 4.671563264, "free_gb": 1.09631488, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.147813888, "reserved_gb": 4.682940416, "peak_gb": 4.671563264, "free_gb": 1.09631488, "total_gb": 7.990116352}
+{"part": "ttft", "ssa": "none", "encoder_graph_ms": 91.40095901489258}
+{"part": "ttft", "ssa": "none", "N": 576, "prefill_graph_ms": 542.5873718261719, "encoder_graph_ms": 91.40095901489258, "ttft_ms": 633.9883308410645}
+{"part": "ttft", "ssa": "none", "N": 144, "prefill_graph_ms": 225.25059509277344, "encoder_graph_ms": 91.40095901489258, "ttft_ms": 316.651554107666}
+{"part": "ttft", "ssa": "none", "N": 36, "prefill_graph_ms": 117.12620544433594, "encoder_graph_ms": 91.40095901489258, "ttft_ms": 208.52716445922852}
+{"part": "ttft", "ssa": "none", "N": 9, "prefill_graph_ms": 97.55740737915039, "encoder_graph_ms": 91.40095901489258, "ttft_ms": 188.95836639404297}
+{"part": "decode", "ssa": "none", "width": 1.0, "context": 624, "decode_graph_ms": 80.06221008300781}
+{"part": "memory", "at": "all graphs captured", "allocated_gb": 4.213018624, "reserved_gb": 4.905238528, "peak_gb": 4.671563264, "free_gb": 0.85438464, "total_gb": 7.990116352}
+{"part": "fit", "ssa": "none", "ok": true}

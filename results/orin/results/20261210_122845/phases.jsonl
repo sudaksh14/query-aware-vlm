@@ -1,0 +1,6 @@
+{"mode": "MAXN_SUPER", "phase": "idle", "start": 1796902153.719300490, "end": 1796902163.728458161, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit_inplace", "start": 1796902163.731688617, "end": 1796902210.889903739, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit_merged", "start": 1796902210.891962728, "end": 1796902235.513698697, "rc": 3}
+{"mode": "15W", "phase": "idle", "start": 1796902257.592388892, "end": 1796902267.601875268, "rc": 0}
+{"mode": "15W", "phase": "memfit_inplace", "start": 1796902267.605054074, "end": 1796902333.136843075, "rc": 0}
+{"mode": "15W", "phase": "memfit_merged", "start": 1796902333.139234621, "end": 1796902397.288944144, "rc": 0}

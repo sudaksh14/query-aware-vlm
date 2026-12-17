@@ -1,0 +1,12 @@
+G0 summary: results/20261210_112927
+
+=== power mode MAXN_SUPER
+  Qwen3-1.7B: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[576]
+    w=1.0  decode  48.20 (1.00)  3.44 GB  prefill 359.6  [native]
+    w=0.5  decode  30.27 (0.63)  2.03 GB  prefill 197.9  [native]  <- G0 PASS (<= 0.7)
+  CLIP-L/336: frozen = merged SSA 64.8 ms graph / 65.9 eager; unmerged SSA graph r8 83.2, r16 83.8, r32 85.0, r64 85.6; budget switch (re-merge from base copy) 194.1 ms
+  resident VLM (1.7B + CLIP + merged SSA + base copy + KV): fit=None peak 5.31 GB, min free 0.75 GB; decode nan ms/token; SSA switch 196.0 ms
+    TTFT (encoder + prefill) per N: 
+  VDD_IN mean power: idle 3207 mW; decode 12949 mW (net 9742), clip 18890 mW (net 15684), memfit 9221 mW (net 6015), venc 18095 mW (net 14889)
+
+G0 decode [MAXN_SUPER]: Qwen3-1.7B w=0.5 / w=1 = 0.63 -> PASS

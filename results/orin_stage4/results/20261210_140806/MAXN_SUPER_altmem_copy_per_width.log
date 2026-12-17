@@ -1,0 +1,12 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+{"meta": true, "script": "stage4_bench", "cmd": "altmem", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"cmd": "altmem", "llm": "/home/jetson/qavlm_s4/configs/Qwen3-1.7B", "small": "/home/jetson/qavlm_s4/configs/Qwen3-0.6B", "vision": "/home/jetson/qavlm_s4/configs/clip-vit-large-patch14-336", "layout": "prefix", "vis": [576, 144, 36, 9], "widths": [1.0, 0.75, 0.5, 0.25], "answers": [1, 16, 64, 256], "prompt": 48, "answer": 256, "parts": "breakdown,switch,lutval,energy", "lutval_n": 200, "energy_s": 20, "batch": 1, "variant": "copy_per_width", "out": "results/20261210_140806/altmem_MAXN_SUPER.jsonl"}}
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+{"part": "fit", "variant": "copy_per_width", "ok": false, "error": "RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at \"/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1131, please report a bug to PyTorch. ", "at": "at failure", "allocated_gb": 5.635920896, "reserved_gb": 5.73571072, "peak_gb": 5.635920896, "free_gb": 0.600211456, "total_gb": 7.990116352}

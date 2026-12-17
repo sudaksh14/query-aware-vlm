@@ -1,0 +1,6 @@
+# Long-answer group probe (GROUP=longans; chartqa_cot, mathvista_testmini_cot, mmmu_val_cot, coco2017_cap_val, nocaps_val):
+# do the configs run on GPU, how long are the answers, and does decode width move them? Prefill at full width.
+q06-sft-m3 576 1.0 1.0
+q06-el-nemotron 576 1.0 1.0
+q06-el-nemotron 576 1.0 0.5
+q06-el-nemotron 576 1.0 0.25

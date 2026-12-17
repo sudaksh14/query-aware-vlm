@@ -1,0 +1,20 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "ssa": "merged", "out": "results/20261210_114137/memfit_MAXN_SUPER_merged.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.729501184, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged (with base copy)", "allocated_gb": 1.248617472, "reserved_gb": 1.377828864, "peak_gb": 1.29894912, "free_gb": 4.708020224, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.702897664, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.839839744, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.790394368, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.839839744, "total_gb": 7.990116352}
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+{"part": "fit", "ssa": "merged", "ok": false, "error": "RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at \"/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1131, please report a bug to PyTorch. "}

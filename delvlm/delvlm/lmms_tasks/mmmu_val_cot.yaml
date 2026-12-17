@@ -1,0 +1,24 @@
+# MMMU val (900), chain of thought; MMMU's own multiple-choice / open parsers on the extracted final answer.
+# Multi-image questions get the first image only (the wrapper is LLaVA-1.5 style).
+dataset_path: lmms-lab/MMMU
+task: "mmmu_val_cot"
+test_split: validation
+output_type: generate_until
+generation_kwargs:
+  until: []          # lmms-eval would otherwise stop at a blank line and cut the reasoning
+  max_new_tokens: 512
+  temperature: 0
+  do_sample: false
+doc_to_visual: !function longans_utils.mmmu_doc_to_visual
+doc_to_text: !function longans_utils.mmmu_doc_to_text
+doc_to_target: "answer"
+process_results: !function longans_utils.mmmu_process_results
+metric_list:
+  - metric: mmmu_acc
+    aggregation: !function longans_utils.mmmu_aggregate
+    higher_is_better: true
+  - metric: format_ok
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  - version: 0.0

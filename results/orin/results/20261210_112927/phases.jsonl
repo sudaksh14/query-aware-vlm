@@ -1,0 +1,5 @@
+{"mode": "MAXN_SUPER", "phase": "idle", "start": 1796898596.859768841, "end": 1796898606.869641060, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "decode", "start": 1796898606.872820619, "end": 1796898656.520530213, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "clip", "start": 1796898656.522027733, "end": 1796898779.318654579, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit", "start": 1796898779.320765796, "end": 1796898804.790522300, "rc": 1}
+{"mode": "MAXN_SUPER", "phase": "venc", "start": 1796898812.121323348, "end": 1796899078.169449528, "rc": 0}

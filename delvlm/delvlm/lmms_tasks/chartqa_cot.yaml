@@ -1,0 +1,31 @@
+# ChartQA test (2500: human 1250 + augmented 1250), chain of thought, relaxed accuracy on the extracted final answer.
+dataset_path: lmms-lab/ChartQA
+dataset_kwargs:
+  token: True
+task: "chartqa_cot"
+test_split: test
+output_type: generate_until
+generation_kwargs:
+  until: []          # lmms-eval would otherwise stop at a blank line and cut the reasoning
+  max_new_tokens: 512
+  temperature: 0
+  do_sample: false
+doc_to_visual: !function longans_utils.chartqa_doc_to_visual
+doc_to_text: !function longans_utils.chartqa_doc_to_text
+doc_to_target: "answer"
+process_results: !function longans_utils.chartqa_process_results
+metric_list:
+  - metric: relaxed_overall
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_human_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: relaxed_augmented_split
+    aggregation: mean
+    higher_is_better: true
+  - metric: format_ok
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  - version: 0.0

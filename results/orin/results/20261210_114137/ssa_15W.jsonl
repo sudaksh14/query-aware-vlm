@@ -1,0 +1,16 @@
+{"meta": true, "device": "Orin", "torch": "2.8.0", "host": "jetson-desktop", "args": {"vision": "configs/clip-vit-large-patch14-336", "train_batch": 16, "delvlm": ".", "train_only": false, "infer_only": true, "random_init": true, "out": "results/20261210_114137/ssa_15W.jsonl"}}
+{"part": "inference", "arm": "base", "eager_ms": 91.31509017944336, "graph_ms": 88.70297241210938, "weight_gb": 0.607014912}
+{"part": "numerics", "budget": 576, "rank": 8, "unmerged_fp16_vs_fp32": 0.0015065151965245605, "merged_fp16_vs_fp32": 0.00150166021194309, "merged_vs_unmerged_fp16": 0.001157843740656972}
+{"part": "inference", "arm": "unmerged", "budget": 576, "rank": 8, "eager_ms": 127.4439811706543, "graph_ms": 121.35700988769531, "merged_vs_unmerged_rel_err": 0.001157843740656972, "lora_vs_base_rel_shift": 0.06647773087024689}
+{"part": "numerics", "budget": 144, "rank": 16, "unmerged_fp16_vs_fp32": 0.001498843776062131, "merged_fp16_vs_fp32": 0.0014966643648222089, "merged_vs_unmerged_fp16": 0.001154538244009018}
+{"part": "inference", "arm": "unmerged", "budget": 144, "rank": 16, "eager_ms": 127.7089614868164, "graph_ms": 121.53193664550781, "merged_vs_unmerged_rel_err": 0.001154538244009018, "lora_vs_base_rel_shift": 0.047083500772714615}
+{"part": "numerics", "budget": 36, "rank": 32, "unmerged_fp16_vs_fp32": 0.0015007765032351017, "merged_fp16_vs_fp32": 0.0015026507899165154, "merged_vs_unmerged_fp16": 0.0011562162544578314}
+{"part": "inference", "arm": "unmerged", "budget": 36, "rank": 32, "eager_ms": 128.11415100097656, "graph_ms": 121.92844772338867, "merged_vs_unmerged_rel_err": 0.0011562162544578314, "lora_vs_base_rel_shift": 0.03355969861149788}
+{"part": "numerics", "budget": 9, "rank": 64, "unmerged_fp16_vs_fp32": 0.0014965449227020144, "merged_fp16_vs_fp32": 0.00149613490793854, "merged_vs_unmerged_fp16": 0.0011556666577234864}
+{"part": "inference", "arm": "unmerged", "budget": 9, "rank": 64, "eager_ms": 129.9104766845703, "graph_ms": 123.5891342163086, "merged_vs_unmerged_rel_err": 0.0011556666577234864, "lora_vs_base_rel_shift": 0.023568149656057358}
+{"part": "inference", "arm": "merged", "note": "identical kernels to base: latency = base", "eager_ms": null, "graph_ms": null}
+{"part": "inference", "arm": "switch_ssa_remerge", "ms": 310.7196960449219, "merged_graph_ms": 88.23980712890625, "extra_memory_gb": 0.607014912}
+{"part": "inference", "arm": "switch_inplace", "ms": 116.34606552124023, "linears": 138}
+{"part": "inference", "arm": "switch_from_base_copy", "ms": 211.74241638183594, "extra_memory_gb": 0.607014912}
+{"part": "inference", "arm": "switch_drift_200", "out_rel_err": 0.0019702084828168154}
+{"part": "memory", "clip_fp16_gb": 0.607014912, "lora_factors_fp16_gb": 0.054263808, "four_merged_copies_gb": 2.428059648}

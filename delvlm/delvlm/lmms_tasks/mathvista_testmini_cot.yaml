@@ -1,0 +1,26 @@
+# MathVista testmini (1000), MathVista's own zero-shot query + chain of thought; rule-based extraction (no GPT judge),
+# then MathVista's normalise_extracted_answer / safe_equal. Accuracy in %.
+dataset_path: AI4Math/MathVista
+dataset_kwargs:
+  token: True
+task: "mathvista_testmini_cot"
+test_split: testmini
+output_type: generate_until
+generation_kwargs:
+  until: []          # lmms-eval would otherwise stop at a blank line and cut the reasoning
+  max_new_tokens: 512
+  temperature: 0
+  do_sample: false
+doc_to_visual: !function longans_utils.mathvista_doc_to_visual
+doc_to_text: !function longans_utils.mathvista_doc_to_text
+doc_to_target: "answer"
+process_results: !function longans_utils.mathvista_process_results
+metric_list:
+  - metric: mathvista_acc
+    aggregation: !function longans_utils.mathvista_aggregate
+    higher_is_better: true
+  - metric: format_ok
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  - version: 0.0

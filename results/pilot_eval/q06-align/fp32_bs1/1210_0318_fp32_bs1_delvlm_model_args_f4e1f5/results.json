@@ -1,0 +1,359 @@
+{
+    "results": {
+        "mme": {
+            "mme_cognition_score,none": 5.0,
+            "mme_cognition_score_stderr,none": "N/A",
+            "mme_percetion_score,none": 8.333333333333334,
+            "mme_percetion_score_stderr,none": "N/A",
+            "alias": "mme",
+            "samples,efficiency": 100,
+            "n_visual_tokens,efficiency": 144,
+            "prefill_width,efficiency": 1.0,
+            "decode_width,efficiency": 1.0,
+            "mean_prompt_len,efficiency": 181.26,
+            "mean_gen_len,efficiency": 2.07,
+            "max_gen_len,efficiency": 16,
+            "wall_s_per_sample,efficiency": 0.1652028250694275
+        },
+        "pope": {
+            "pope_accuracy,none": 0.1,
+            "pope_accuracy_stderr,none": "N/A",
+            "pope_precision,none": 0.8181818181818182,
+            "pope_precision_stderr,none": "N/A",
+            "pope_recall,none": 0.75,
+            "pope_recall_stderr,none": "N/A",
+            "pope_f1_score,none": 0.7826086956521738,
+            "pope_f1_score_stderr,none": "N/A",
+            "pope_yes_ratio,none": 0.5,
+            "pope_yes_ratio_stderr,none": "N/A",
+            "alias": "pope",
+            "samples,efficiency": 100,
+            "n_visual_tokens,efficiency": 144,
+            "prefill_width,efficiency": 1.0,
+            "decode_width,efficiency": 1.0,
+            "mean_prompt_len,efficiency": 175.27,
+            "mean_gen_len,efficiency": 1.95,
+            "max_gen_len,efficiency": 11,
+            "wall_s_per_sample,efficiency": 0.12506783485412598
+        },
+        "scienceqa_img": {
+            "exact_match,none": 0.13,
+            "exact_match_stderr,none": 0.03379976689896308,
+            "alias": "scienceqa_img",
+            "samples,efficiency": 100,
+            "n_visual_tokens,efficiency": 144,
+            "prefill_width,efficiency": 1.0,
+            "decode_width,efficiency": 1.0,
+            "mean_prompt_len,efficiency": 236.87,
+            "mean_gen_len,efficiency": 12.77,
+            "max_gen_len,efficiency": 16,
+            "wall_s_per_sample,efficiency": 0.46472456455230715
+        },
+        "textvqa_val": {
+            "exact_match,none": 0.075,
+            "exact_match_stderr,none": 0.02512091968978459,
+            "submission,none": null,
+            "submission_stderr,none": "N/A",
+            "alias": "textvqa_val",
+            "samples,efficiency": 100,
+            "n_visual_tokens,efficiency": 144,
+            "prefill_width,efficiency": 1.0,
+            "decode_width,efficiency": 1.0,
+            "mean_prompt_len,efficiency": 175.65,
+            "mean_gen_len,efficiency": 3.44,
+            "max_gen_len,efficiency": 17,
+            "wall_s_per_sample,efficiency": 0.20032344579696656
+        }
+    },
+    "configs": {
+        "mme": {
+            "task": "mme",
+            "dataset_path": "lmms-lab/MME",
+            "dataset_kwargs": {
+                "token": false
+            },
+            "test_split": "test",
+            "doc_to_visual": "<function mme_doc_to_visual at 0x7fa8c13a8680>",
+            "doc_to_text": "<function mme_doc_to_text at 0x7fa8c13a8b80>",
+            "doc_to_target": "answer",
+            "process_results": "<function mme_process_results at 0x7fa8c13a9120>",
+            "description": "",
+            "target_delimiter": " ",
+            "fewshot_delimiter": "\n\n",
+            "metric_list": [
+                {
+                    "metric": "mme_percetion_score",
+                    "aggregation": "<function mme_aggregate_results at 0x7fa8c13a9620>",
+                    "higher_is_better": true
+                },
+                {
+                    "metric": "mme_cognition_score",
+                    "aggregation": "<function mme_aggregate_results at 0x7fa8c13a9a80>",
+                    "higher_is_better": true
+                }
+            ],
+            "output_type": "generate_until",
+            "generation_kwargs": {
+                "max_new_tokens": 16,
+                "temperature": 0.0,
+                "top_p": 0,
+                "num_beams": 1,
+                "do_sample": false,
+                "until": [
+                    "\n\n"
+                ]
+            },
+            "repeats": 1,
+            "should_decontaminate": false,
+            "metadata": [
+                {
+                    "version": 0.0
+                }
+            ],
+            "model_specific_prompt_kwargs": {
+                "default": {
+                    "pre_prompt": "",
+                    "post_prompt": "\nAnswer the question using a single word or phrase."
+                },
+                "qwen_vl": {
+                    "pre_prompt": "",
+                    "post_prompt": " Answer:"
+                },
+                "otterhd": {
+                    "pre_prompt": "",
+                    "post_prompt": " Answer:"
+                }
+            }
+        },
+        "pope": {
+            "task": "pope",
+            "dataset_path": "lmms-lab/POPE",
+            "dataset_kwargs": {
+                "token": false
+            },
+            "test_split": "test",
+            "doc_to_visual": "<function pope_doc_to_visual at 0x7fa98cbb2f20>",
+            "doc_to_text": "<function pope_doc_to_text at 0x7fa98cbb3920>",
+            "doc_to_target": "answer",
+            "process_results": "<function pope_process_results at 0x7fa98cbb3f60>",
+            "description": "",
+            "target_delimiter": " ",
+            "fewshot_delimiter": "\n\n",
+            "metric_list": [
+                {
+                    "metric": "pope_accuracy",
+                    "aggregation": "<function pope_aggregate_accuracy at 0x7fa98cbc05e0>",
+                    "higher_is_better": true
+                },
+                {
+                    "metric": "pope_precision",
+                    "aggregation": "<function pope_aggregate_precision at 0x7fa98cbc0c20>",
+                    "higher_is_better": true
+                },
+                {
+                    "metric": "pope_recall",
+                    "aggregation": "<function pope_aggregate_recall at 0x7fa98cbc1260>",
+                    "higher_is_better": true
+                },
+                {
+                    "metric": "pope_f1_score",
+                    "aggregation": "<function pope_aggregate_f1_score at 0x7fa98cbc18a0>",
+                    "higher_is_better": true
+                },
+                {
+                    "metric": "pope_yes_ratio",
+                    "aggregation": "<function pope_aggregate_yes_ratio at 0x7fa98cbc1ee0>",
+                    "higher_is_better": true
+                }
+            ],
+            "output_type": "generate_until",
+            "generation_kwargs": {
+                "max_new_tokens": 128,
+                "temperature": 0.0,
+                "top_p": 0,
+                "num_beams": 1,
+                "do_sample": false,
+                "until": [
+                    "\n\n"
+                ]
+            },
+            "repeats": 1,
+            "should_decontaminate": false,
+            "metadata": [
+                {
+                    "version": 0.0
+                }
+            ]
+        },
+        "scienceqa_img": {
+            "task": "scienceqa_img",
+            "dataset_path": "lmms-lab/ScienceQA",
+            "dataset_name": "ScienceQA-IMG",
+            "dataset_kwargs": {
+                "token": false
+            },
+            "test_split": "test",
+            "doc_to_visual": "<function sqa_doc_to_visual at 0x7fa8c06e9ee0>",
+            "doc_to_text": "<function sqa_doc_to_text at 0x7fa8c06ea160>",
+            "doc_to_target": "<function sqa_doc_to_target at 0x7fa8c06ea520>",
+            "process_results": "<function sqa_process_results at 0x7fa8c06ea840>",
+            "description": "",
+            "target_delimiter": " ",
+            "fewshot_delimiter": "\n\n",
+            "metric_list": [
+                {
+                    "metric": "exact_match",
+                    "aggregation": "mean",
+                    "higher_is_better": true,
+                    "ignore_case": true,
+                    "ignore_punctuation": true
+                }
+            ],
+            "output_type": "generate_until",
+            "generation_kwargs": {
+                "max_new_tokens": 16,
+                "temperature": 0.0,
+                "do_sample": false,
+                "until": [
+                    "\n\n"
+                ]
+            },
+            "repeats": 1,
+            "should_decontaminate": false,
+            "metadata": [
+                {
+                    "version": 0.0
+                }
+            ],
+            "model_specific_prompt_kwargs": {
+                "default": {
+                    "format": "default",
+                    "pre_prompt": "",
+                    "post_prompt": "\nAnswer with the option's letter from the given choices directly."
+                },
+                "qwen_vl": {
+                    "format": "qwen_vl"
+                },
+                "idefics2": {
+                    "format": "default",
+                    "pre_prompt": "",
+                    "post_prompt": "\nAnswer:"
+                }
+            },
+            "model_specific_generation_kwargs": {
+                "llava": {
+                    "image_aspect_ratio": "original"
+                }
+            }
+        },
+        "textvqa_val": {
+            "task": "textvqa_val",
+            "dataset_path": "lmms-lab/textvqa",
+            "test_split": "validation",
+            "doc_to_visual": "<function textvqa_doc_to_visual at 0x7fa8c05aa7a0>",
+            "doc_to_text": "<function textvqa_doc_to_text at 0x7fa8c05ab560>",
+            "doc_to_target": "answer",
+            "process_results": "<function textvqa_process_results at 0x7fa8c05ab740>",
+            "description": "",
+            "target_delimiter": " ",
+            "fewshot_delimiter": "\n\n",
+            "metric_list": [
+                {
+                    "metric": "exact_match",
+                    "aggregation": "mean",
+                    "higher_is_better": true,
+                    "ignore_case": true,
+                    "ignore_punctuation": true
+                },
+                {
+                    "metric": "submission",
+                    "aggregation": "<function textvqa_aggreate_submissions at 0x7fa8c05ab100>",
+                    "higher_is_better": true
+                }
+            ],
+            "output_type": "generate_until",
+            "generation_kwargs": {
+                "until": [
+                    "ASSISTANT:"
+                ]
+            },
+            "repeats": 1,
+            "should_decontaminate": false,
+            "model_specific_prompt_kwargs": {
+                "default": {
+                    "pre_prompt": "",
+                    "post_prompt": "\nAnswer the question using a single word or phrase.",
+                    "ocr": false
+                },
+                "qwen_vl": {
+                    "pre_prompt": "",
+                    "post_prompt": " Answer:"
+                }
+            }
+        }
+    },
+    "versions": {
+        "mme": "Yaml",
+        "pope": "Yaml",
+        "scienceqa_img": "Yaml",
+        "textvqa_val": "Yaml"
+    },
+    "n-shot": {
+        "mme": 0,
+        "pope": 0,
+        "scienceqa_img": 0,
+        "textvqa_val": 0
+    },
+    "efficiency": {
+        "mme": {
+            "samples": 100,
+            "n_visual_tokens": 144,
+            "prefill_width": 1.0,
+            "decode_width": 1.0,
+            "mean_prompt_len": 181.26,
+            "mean_gen_len": 2.07,
+            "max_gen_len": 16,
+            "wall_s_per_sample": 0.1652028250694275
+        },
+        "pope": {
+            "samples": 100,
+            "n_visual_tokens": 144,
+            "prefill_width": 1.0,
+            "decode_width": 1.0,
+            "mean_prompt_len": 175.27,
+            "mean_gen_len": 1.95,
+            "max_gen_len": 11,
+            "wall_s_per_sample": 0.12506783485412598
+        },
+        "scienceqa_img": {
+            "samples": 100,
+            "n_visual_tokens": 144,
+            "prefill_width": 1.0,
+            "decode_width": 1.0,
+            "mean_prompt_len": 236.87,
+            "mean_gen_len": 12.77,
+            "max_gen_len": 16,
+            "wall_s_per_sample": 0.46472456455230715
+        },
+        "textvqa_val": {
+            "samples": 100,
+            "n_visual_tokens": 144,
+            "prefill_width": 1.0,
+            "decode_width": 1.0,
+            "mean_prompt_len": 175.65,
+            "mean_gen_len": 3.44,
+            "max_gen_len": 17,
+            "wall_s_per_sample": 0.20032344579696656
+        }
+    },
+    "model_configs": {
+        "model": "delvlm",
+        "model_args": "pretrained=/var/scratch/skalra/qavlm/checkpoints/q06-align,n_vis=144,prefill_width=1.0,decode_width=1.0,dtype=float32",
+        "batch_size": "1",
+        "device": null,
+        "limit": 100.0,
+        "bootstrap_iters": 100000,
+        "gen_kwargs": ""
+    },
+    "git_hash": null
+}

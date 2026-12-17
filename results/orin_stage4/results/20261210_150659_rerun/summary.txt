@@ -1,0 +1,158 @@
+Stage 4 (no checkpoints) summary: results/20261210_150659_rerun
+
+
+=================== power mode MAXN_SUPER
+
+E4.1 request breakdown, prefill wide (w_p = 1): total ms = enc + prefill + decode; decode share
+  N=576 w_d=1.00 n=  1:    412.6 = 65.5 + 347.2 + 0.0  (enc 16%, dec 0%)
+  N=576 w_d=1.00 n= 16:   1063.1 = 65.5 + 346.5 + 651.0  (enc 6%, dec 61%)
+  N=576 w_d=1.00 n= 64:   3147.4 = 65.9 + 347.4 + 2734.2  (enc 2%, dec 87%)
+  N=576 w_d=1.00 n=256:  11475.5 = 66.3 + 347.6 + 11061.6  (enc 1%, dec 96%)
+  N=576 w_d=0.75 n=  1:    414.5 = 66.3 + 348.2 + 0.0  (enc 16%, dec 0%)
+  N=576 w_d=0.75 n= 16:    948.9 = 66.3 + 348.0 + 534.5  (enc 7%, dec 56%)
+  N=576 w_d=0.75 n= 64:   2659.6 = 66.4 + 348.6 + 2244.6  (enc 2%, dec 84%)
+  N=576 w_d=0.75 n=256:   9495.4 = 66.3 + 348.4 + 9080.7  (enc 1%, dec 96%)
+  N=576 w_d=0.50 n=  1:    415.3 = 66.4 + 349.0 + 0.0  (enc 16%, dec 0%)
+  N=576 w_d=0.50 n= 16:    814.5 = 66.4 + 348.7 + 399.3  (enc 8%, dec 49%)
+  N=576 w_d=0.50 n= 64:   2092.2 = 66.6 + 348.7 + 1677.0  (enc 3%, dec 80%)
+  N=576 w_d=0.50 n=256:   7198.6 = 66.4 + 348.0 + 6784.2  (enc 1%, dec 94%)
+  N=576 w_d=0.25 n=  1:    415.1 = 66.4 + 348.7 + 0.0  (enc 16%, dec 0%)
+  N=576 w_d=0.25 n= 16:    736.5 = 66.4 + 349.0 + 321.2  (enc 9%, dec 44%)
+  N=576 w_d=0.25 n= 64:   1764.0 = 66.5 + 348.9 + 1348.6  (enc 4%, dec 76%)
+  N=576 w_d=0.25 n=256:   5869.4 = 66.4 + 348.2 + 5454.8  (enc 1%, dec 93%)
+  N=144 w_d=1.00 n=  1:    200.9 = 66.3 + 134.5 + 0.0  (enc 33%, dec 0%)
+  N=144 w_d=1.00 n= 16:    842.0 = 66.5 + 134.5 + 640.9  (enc 8%, dec 76%)
+  N=144 w_d=1.00 n= 64:   2893.5 = 66.6 + 134.7 + 2692.2  (enc 2%, dec 93%)
+  N=144 w_d=1.00 n=256:  11097.0 = 66.6 + 134.6 + 10895.8  (enc 1%, dec 98%)
+  N=144 w_d=0.75 n=  1:    200.8 = 66.4 + 134.4 + 0.0  (enc 33%, dec 0%)
+  N=144 w_d=0.75 n= 16:    727.6 = 66.5 + 134.6 + 526.4  (enc 9%, dec 72%)
+  N=144 w_d=0.75 n= 64:   2412.8 = 66.5 + 134.7 + 2211.6  (enc 3%, dec 92%)
+  N=144 w_d=0.75 n=256:   9148.2 = 66.5 + 134.7 + 8946.9  (enc 1%, dec 98%)
+  N=144 w_d=0.50 n=  1:    201.0 = 66.4 + 134.6 + 0.0  (enc 33%, dec 0%)
+  N=144 w_d=0.50 n= 16:    594.5 = 66.6 + 134.5 + 393.4  (enc 11%, dec 66%)
+  N=144 w_d=0.50 n= 64:   1853.4 = 66.5 + 134.5 + 1652.3  (enc 4%, dec 89%)
+  N=144 w_d=0.50 n=256:   6887.6 = 66.5 + 134.5 + 6686.6  (enc 1%, dec 97%)
+  N=144 w_d=0.25 n=  1:    200.8 = 66.4 + 134.4 + 0.0  (enc 33%, dec 0%)
+  N=144 w_d=0.25 n= 16:    517.9 = 66.4 + 134.4 + 317.0  (enc 13%, dec 61%)
+  N=144 w_d=0.25 n= 64:   1532.7 = 66.6 + 134.5 + 1331.5  (enc 4%, dec 87%)
+  N=144 w_d=0.25 n=256:   5586.1 = 66.3 + 134.6 + 5385.2  (enc 1%, dec 96%)
+  N= 36 w_d=1.00 n=  1:    132.1 = 66.4 + 65.7 + 0.0  (enc 50%, dec 0%)
+  N= 36 w_d=1.00 n= 16:    774.7 = 66.5 + 65.7 + 642.5  (enc 9%, dec 83%)
+  N= 36 w_d=1.00 n= 64:   2829.9 = 66.5 + 65.6 + 2697.8  (enc 2%, dec 95%)
+  N= 36 w_d=1.00 n=256:  11051.1 = 66.6 + 65.7 + 10918.9  (enc 1%, dec 99%)
+  N= 36 w_d=0.75 n=  1:    132.2 = 66.6 + 65.6 + 0.0  (enc 50%, dec 0%)
+  N= 36 w_d=0.75 n= 16:    659.8 = 66.5 + 65.9 + 527.4  (enc 10%, dec 80%)
+  N= 36 w_d=0.75 n= 64:   2346.9 = 66.3 + 65.7 + 2214.9  (enc 3%, dec 94%)
+  N= 36 w_d=0.75 n=256:   9096.4 = 66.4 + 65.9 + 8964.1  (enc 1%, dec 99%)
+  N= 36 w_d=0.50 n=  1:    132.1 = 66.3 + 65.7 + 0.0  (enc 50%, dec 0%)
+  N= 36 w_d=0.50 n= 16:    526.3 = 66.5 + 65.8 + 394.0  (enc 13%, dec 75%)
+  N= 36 w_d=0.50 n= 64:   1787.1 = 66.5 + 65.9 + 1654.7  (enc 4%, dec 93%)
+  N= 36 w_d=0.50 n=256:   6825.4 = 66.6 + 65.6 + 6693.2  (enc 1%, dec 98%)
+  N= 36 w_d=0.25 n=  1:    132.1 = 66.4 + 65.7 + 0.0  (enc 50%, dec 0%)
+  N= 36 w_d=0.25 n= 16:    449.6 = 66.5 + 65.7 + 317.5  (enc 15%, dec 71%)
+  N= 36 w_d=0.25 n= 64:   1465.2 = 66.4 + 65.7 + 1333.1  (enc 5%, dec 91%)
+  N= 36 w_d=0.25 n=256:   5525.7 = 66.5 + 65.6 + 5393.6  (enc 1%, dec 98%)
+  N=  9 w_d=1.00 n=  1:    116.9 = 66.5 + 50.4 + 0.0  (enc 57%, dec 0%)
+  N=  9 w_d=1.00 n= 16:    764.6 = 66.4 + 50.5 + 647.6  (enc 9%, dec 85%)
+  N=  9 w_d=1.00 n= 64:   2837.1 = 66.7 + 50.4 + 2720.0  (enc 2%, dec 96%)
+  N=  9 w_d=1.00 n=256:  11124.7 = 66.7 + 50.6 + 11007.4  (enc 1%, dec 99%)
+  N=  9 w_d=0.75 n=  1:    117.1 = 66.5 + 50.6 + 0.0  (enc 57%, dec 0%)
+  N=  9 w_d=0.75 n= 16:    648.7 = 66.5 + 50.4 + 531.8  (enc 10%, dec 82%)
+  N=  9 w_d=0.75 n= 64:   2350.1 = 66.5 + 50.4 + 2233.1  (enc 3%, dec 95%)
+  N=  9 w_d=0.75 n=256:   9156.4 = 66.5 + 50.6 + 9039.3  (enc 1%, dec 99%)
+  N=  9 w_d=0.50 n=  1:    117.0 = 66.5 + 50.5 + 0.0  (enc 57%, dec 0%)
+  N=  9 w_d=0.50 n= 16:    514.6 = 66.4 + 50.4 + 397.8  (enc 13%, dec 77%)
+  N=  9 w_d=0.50 n= 64:   1787.1 = 66.5 + 50.5 + 1670.1  (enc 4%, dec 93%)
+  N=  9 w_d=0.50 n=256:   6874.3 = 66.6 + 50.5 + 6757.2  (enc 1%, dec 98%)
+  N=  9 w_d=0.25 n=  1:    117.0 = 66.4 + 50.6 + 0.0  (enc 57%, dec 0%)
+  N=  9 w_d=0.25 n= 16:    437.4 = 66.4 + 50.5 + 320.5  (enc 15%, dec 73%)
+  N=  9 w_d=0.25 n= 64:   1463.2 = 66.5 + 50.4 + 1346.2  (enc 5%, dec 92%)
+  N=  9 w_d=0.25 n=256:   5561.1 = 66.4 + 50.5 + 5444.3  (enc 1%, dec 98%)
+  G0 encoder-swap rule (CLIP > 35% of end-to-end at N=36, w=0.5): n=1: 50%, n=16: 13%, n=64: 4%, n=256: 1%
+
+E2.11 uniform-narrow (w_p = w_d) vs prefill-wide: prefill ms, request total ms (n = 64)
+  N=576 w=0.75: prefill 277.5 vs 348.6 (0.80x); total 2589 vs 2660 (0.97x)
+  N=576 w=0.50: prefill 187.0 vs 348.7 (0.54x); total 1930 vs 2092 (0.92x)
+  N=576 w=0.25: prefill 123.2 vs 348.9 (0.35x); total 1539 vs 1764 (0.87x)
+  N=144 w=0.75: prefill 106.0 vs 134.7 (0.79x); total 2383 vs 2413 (0.99x)
+  N=144 w=0.50: prefill 74.6 vs 134.5 (0.55x); total 1793 vs 1853 (0.97x)
+  N=144 w=0.25: prefill 41.4 vs 134.5 (0.31x); total 1439 vs 1533 (0.94x)
+  N= 36 w=0.75: prefill 51.7 vs 65.7 (0.79x); total 2333 vs 2347 (0.99x)
+  N= 36 w=0.50: prefill 38.4 vs 65.9 (0.58x); total 1759 vs 1787 (0.98x)
+  N= 36 w=0.25: prefill 25.6 vs 65.7 (0.39x); total 1425 vs 1465 (0.97x)
+  N=  9 w=0.75: prefill 40.6 vs 50.4 (0.81x); total 2341 vs 2350 (1.00x)
+  N=  9 w=0.50: prefill 31.7 vs 50.5 (0.63x); total 1768 vs 1787 (0.99x)
+  N=  9 w=0.25: prefill 22.0 vs 50.4 (0.44x); total 1434 vs 1463 (0.98x)
+  {"part": "switch_between", "N": 576, "same_point_ms": 1066.634, "after_switch_ms": 1066.481, "n": 16}
+  {"part": "switch_between", "N": 9, "same_point_ms": 764.613, "after_switch_ms": 764.706, "n": 16}
+  {"part": "switch_select_us", "us": 0.258}
+  {"part": "narrow_mid_decode", "N": 576, "w_from": 1.0, "w_to": 0.75, "steps": [63, 64], "decode_ms": 5014.929, "sum_of_parts_ms": 5015.553, "overhead_ms": -0.624}
+  {"part": "narrow_mid_decode", "N": 576, "w_from": 1.0, "w_to": 0.5, "steps": [63, 64], "decode_ms": 4438.367, "sum_of_parts_ms": 4438.786, "overhead_ms": -0.418}
+  {"part": "narrow_mid_decode", "N": 576, "w_from": 1.0, "w_to": 0.25, "steps": [63, 64], "decode_ms": 4104.276, "sum_of_parts_ms": 4106.124, "overhead_ms": -1.848}
+  {"part": "narrow_mid_decode", "N": 144, "w_from": 1.0, "w_to": 0.75, "steps": [63, 64], "decode_ms": 4937.889, "sum_of_parts_ms": 4939.171, "overhead_ms": -1.282}
+  {"part": "narrow_mid_decode", "N": 144, "w_from": 1.0, "w_to": 0.5, "steps": [63, 64], "decode_ms": 4391.664, "sum_of_parts_ms": 4370.606, "overhead_ms": 21.058}
+  {"part": "narrow_mid_decode", "N": 144, "w_from": 1.0, "w_to": 0.25, "steps": [63, 64], "decode_ms": 4044.929, "sum_of_parts_ms": 4044.62, "overhead_ms": 0.309}
+  {"part": "narrow_mid_decode", "N": 36, "w_from": 1.0, "w_to": 0.75, "steps": [63, 64], "decode_ms": 4948.823, "sum_of_parts_ms": 4955.572, "overhead_ms": -6.749}
+  {"part": "narrow_mid_decode", "N": 36, "w_from": 1.0, "w_to": 0.5, "steps": [63, 64], "decode_ms": 4379.98, "sum_of_parts_ms": 4379.052, "overhead_ms": 0.928}
+  {"part": "narrow_mid_decode", "N": 36, "w_from": 1.0, "w_to": 0.25, "steps": [63, 64], "decode_ms": 4052.108, "sum_of_parts_ms": 4052.867, "overhead_ms": -0.76}
+  {"part": "narrow_mid_decode", "N": 9, "w_from": 1.0, "w_to": 0.75, "steps": [63, 64], "decode_ms": 4988.079, "sum_of_parts_ms": 4988.085, "overhead_ms": -0.007}
+  {"part": "narrow_mid_decode", "N": 9, "w_from": 1.0, "w_to": 0.5, "steps": [63, 64], "decode_ms": 4415.73, "sum_of_parts_ms": 4417.162, "overhead_ms": -1.432}
+  {"part": "narrow_mid_decode", "N": 9, "w_from": 1.0, "w_to": 0.25, "steps": [63, 64], "decode_ms": 4086.754, "sum_of_parts_ms": 4087.185, "overhead_ms": -0.431}
+  {"part": "widen_reprefill", "N": 576, "generated": 16, "T": 640, "reprefill_ms": 351.034, "decode_ms_per_tok_w1": 43.379}
+  {"part": "widen_reprefill", "N": 576, "generated": 64, "T": 688, "reprefill_ms": 401.679, "decode_ms_per_tok_w1": 43.379}
+  {"part": "widen_reprefill", "N": 576, "generated": 256, "T": 880, "reprefill_ms": 488.695, "decode_ms_per_tok_w1": 43.379}
+  {"part": "widen_reprefill", "N": 9, "generated": 16, "T": 73, "reprefill_ms": 63.736, "decode_ms_per_tok_w1": 43.166}
+  {"part": "widen_reprefill", "N": 9, "generated": 64, "T": 121, "reprefill_ms": 74.711, "decode_ms_per_tok_w1": 43.166}
+  {"part": "widen_reprefill", "N": 9, "generated": 256, "T": 313, "reprefill_ms": 187.079, "decode_ms_per_tok_w1": 43.166}
+  {"part": "lutval_summary", "n": 200, "median_abs_err": 0.001, "p95_abs_err": 0.002, "max_abs_err": 0.006}
+  memory weights + kv resident: allocated 4.16 GB, reserved 4.24, free 1.98
+  memory all graphs captured (21): allocated 4.36 GB, reserved 4.78, free 0.71
+  memory end: allocated 4.45 GB, reserved 5.03, free 0.57
+  33 graphs captured in 19.6 s, 753 MB reserved by capture
+
+Energy per request (n = 64), VDD_IN minus idle 3.34 W (approximate)
+  N=576 w_d=1.00: 3150 ms/request, 18.61 W net, 58.61 J/request net (69.15 J gross) [189 samples]
+  N=576 w_d=0.75: 2661 ms/request, 18.23 W net, 48.50 J/request net (57.40 J gross) [190 samples]
+  N=576 w_d=0.50: 2093 ms/request, 17.82 W net, 37.29 J/request net (44.29 J gross) [180 samples]
+  N=576 w_d=0.25: 1764 ms/request, 16.89 W net, 29.80 J/request net (35.70 J gross) [191 samples]
+  N=144 w_d=1.00: 2893 ms/request, 18.48 W net, 53.45 J/request net (63.13 J gross) [181 samples]
+  N=144 w_d=0.75: 2412 ms/request, 18.08 W net, 43.62 J/request net (51.68 J gross) [181 samples]
+  N=144 w_d=0.50: 1854 ms/request, 17.58 W net, 32.59 J/request net (38.79 J gross) [171 samples]
+  N=144 w_d=0.25: 1532 ms/request, 16.50 W net, 25.28 J/request net (30.41 J gross) [181 samples]
+  N= 36 w_d=1.00: 2831 ms/request, 18.40 W net, 52.09 J/request net (61.56 J gross) [189 samples]
+  N= 36 w_d=0.75: 2347 ms/request, 17.99 W net, 42.22 J/request net (50.07 J gross) [180 samples]
+  N= 36 w_d=0.50: 1787 ms/request, 17.46 W net, 31.21 J/request net (37.18 J gross) [180 samples]
+  N= 36 w_d=0.25: 1465 ms/request, 16.30 W net, 23.89 J/request net (28.79 J gross) [180 samples]
+  N=  9 w_d=1.00: 2837 ms/request, 18.31 W net, 51.94 J/request net (61.43 J gross) [190 samples]
+  N=  9 w_d=0.75: 2350 ms/request, 17.90 W net, 42.07 J/request net (49.93 J gross) [180 samples]
+  N=  9 w_d=0.50: 1787 ms/request, 17.34 W net, 30.99 J/request net (36.96 J gross) [180 samples]
+  N=  9 w_d=0.25: 1463 ms/request, 16.19 W net, 23.68 J/request net (28.58 J gross) [181 samples]
+
+E4.3 batched decode: ms/step, tokens/s, KV GB (window N+304)
+  hf     B= 1 N=576 w_d=1.00: 42.9 ms/step, 23 tok/s, KV 0.10 GB
+  hf     B= 1 N=576 w_d=0.75: 35.6 ms/step, 28 tok/s, KV 0.10 GB
+  hf     B= 1 N=576 w_d=0.50: 27.6 ms/step, 36 tok/s, KV 0.10 GB
+  hf     B= 1 N=576 w_d=0.25: 20.0 ms/step, 50 tok/s, KV 0.10 GB
+  hf     B= 1 N=144 w_d=1.00: 42.1 ms/step, 24 tok/s, KV 0.05 GB
+  hf     B= 1 N=144 w_d=0.75: 35.1 ms/step, 29 tok/s, KV 0.05 GB
+  hf     B= 1 N=144 w_d=0.50: 27.2 ms/step, 37 tok/s, KV 0.05 GB
+  hf     B= 1 N=144 w_d=0.25: 19.8 ms/step, 50 tok/s, KV 0.05 GB
+  fit batch1: True  free 1.19 GB 
+  hf     B= 2 N=576 w_d=1.00: 45.2 ms/step, 44 tok/s, KV 0.20 GB
+  hf     B= 2 N=576 w_d=0.75: 46.8 ms/step, 43 tok/s, KV 0.20 GB
+  hf     B= 2 N=576 w_d=0.50: 34.8 ms/step, 58 tok/s, KV 0.20 GB
+  hf     B= 2 N=576 w_d=0.25: 23.7 ms/step, 84 tok/s, KV 0.20 GB
+  hf     B= 2 N=144 w_d=1.00: 43.8 ms/step, 46 tok/s, KV 0.10 GB
+  hf     B= 2 N=144 w_d=0.75: 41.2 ms/step, 49 tok/s, KV 0.10 GB
+  hf     B= 2 N=144 w_d=0.50: 31.1 ms/step, 64 tok/s, KV 0.10 GB
+  hf     B= 2 N=144 w_d=0.25: 21.9 ms/step, 91 tok/s, KV 0.10 GB
+  fit batch2: True  free 1.00 GB 
+  hf     B= 4 N=576 w_d=1.00: 48.2 ms/step, 83 tok/s, KV 0.40 GB
+  hf     B= 4 N=576 w_d=0.75: 58.0 ms/step, 69 tok/s, KV 0.40 GB
+  hf     B= 4 N=576 w_d=0.50: 42.5 ms/step, 94 tok/s, KV 0.40 GB
+  hf     B= 4 N=576 w_d=0.25: 27.5 ms/step, 145 tok/s, KV 0.40 GB
+  hf     B= 4 N=144 w_d=1.00: 45.5 ms/step, 88 tok/s, KV 0.21 GB
+  hf     B= 4 N=144 w_d=0.75: 47.1 ms/step, 85 tok/s, KV 0.21 GB
+  hf     B= 4 N=144 w_d=0.50: 35.1 ms/step, 114 tok/s, KV 0.21 GB
+  hf     B= 4 N=144 w_d=0.25: 23.8 ms/step, 168 tok/s, KV 0.21 GB
+  fit batch4: True  free 0.73 GB 

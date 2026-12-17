@@ -1,0 +1,15 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "ssa": "merged", "out": "results/20261210_114137/memfit_15W_merged.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.73745152, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged (with base copy)", "allocated_gb": 1.248617472, "reserved_gb": 1.377828864, "peak_gb": 1.29894912, "free_gb": 4.690264064, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.702897664, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.776462336, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.790394368, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.776462336, "total_gb": 7.990116352}
+{"part": "ttft", "ssa": "merged", "encoder_graph_ms": 91.94337463378906, "ssa_switch_ms_median": 315.21677000000636, "encoder_graph_ms_after_switch": 91.94047927856445}
+{"part": "ttft", "ssa": "merged", "N": 576, "prefill_graph_ms": 541.8824462890625, "encoder_graph_ms": 91.94337463378906, "ttft_ms": 633.8258209228516}
+{"part": "ttft", "ssa": "merged", "N": 144, "prefill_graph_ms": 225.65399932861328, "encoder_graph_ms": 91.94337463378906, "ttft_ms": 317.59737396240234}
+{"part": "ttft", "ssa": "merged", "N": 36, "prefill_graph_ms": 117.35000228881836, "encoder_graph_ms": 91.94337463378906, "ttft_ms": 209.29337692260742}
+{"part": "ttft", "ssa": "merged", "N": 9, "prefill_graph_ms": 97.60310745239258, "encoder_graph_ms": 91.94337463378906, "ttft_ms": 189.54648208618164}
+{"part": "decode", "ssa": "merged", "width": 1.0, "context": 624, "decode_graph_ms": 80.06151962280273}
+{"part": "memory", "at": "all graphs captured", "allocated_gb": 4.855599104, "reserved_gb": 5.584715776, "peak_gb": 5.313160704, "free_gb": 0.431747072, "total_gb": 7.990116352}
+{"part": "fit", "ssa": "merged", "ok": true}

@@ -1,0 +1,60 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "out": "results/20261210_112927/memfit_MAXN_SUPER.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.601849344, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged (with base copy)", "allocated_gb": 1.248617472, "reserved_gb": 1.377828864, "peak_gb": 1.29894912, "free_gb": 4.678172672, "total_gb": 7.990116352}
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.702897664, "reserved_gb": 5.364514816, "peak_gb": 5.313160704, "free_gb": 0.75128832, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.790394368, "reserved_gb": 5.364514816, "peak_gb": 5.313160704, "free_gb": 0.75128832, "total_gb": 7.990116352}
+{"part": "ttft", "encoder_graph_ms": 66.05852890014648, "ssa_switch_ms_median": 196.03587799997513, "encoder_graph_ms_after_switch": 66.06114959716797}
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+Traceback (most recent call last):
+  File "/home/jetson/qavlm_g0/g0_memfit.py", line 144, in <module>
+    main()
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jetson/qavlm_g0/g0_memfit.py", line 127, in main
+    g_pre, _ = capture(prefill)
+  File "/home/jetson/qavlm_g0/g0_memfit.py", line 40, in capture
+    fn()
+  File "/home/jetson/qavlm_g0/g0_memfit.py", line 125, in prefill
+    return llm(inputs_embeds=emb, past_key_values=cache, cache_position=pos, use_cache=True,
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 965, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 850, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 965, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 553, in forward
+    position_embeddings = self.rotary_emb(hidden_states, position_ids)
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/jetson/.local/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/modeling_rope_utils.py", line 87, in wrapper
+    return rope_forward(self, x, position_ids)
+  File "/home/jetson/mednest-venv/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 341, in forward
+    freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp":1131, please report a bug to PyTorch. 

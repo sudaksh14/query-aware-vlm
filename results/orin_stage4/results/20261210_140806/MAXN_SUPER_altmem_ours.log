@@ -1,0 +1,7 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+{"meta": true, "script": "stage4_bench", "cmd": "altmem", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"cmd": "altmem", "llm": "/home/jetson/qavlm_s4/configs/Qwen3-1.7B", "small": "/home/jetson/qavlm_s4/configs/Qwen3-0.6B", "vision": "/home/jetson/qavlm_s4/configs/clip-vit-large-patch14-336", "layout": "prefix", "vis": [576, 144, 36, 9], "widths": [1.0, 0.75, 0.5, 0.25], "answers": [1, 16, 64, 256], "prompt": 48, "answer": 256, "parts": "breakdown,switch,lutval,energy", "lutval_n": 200, "energy_s": 20, "batch": 1, "variant": "ours", "out": "results/20261210_140806/altmem_MAXN_SUPER.jsonl"}}
+{"part": "memory", "at": "weights + kv resident", "allocated_gb": 4.163605504, "reserved_gb": 4.238344192, "peak_gb": 4.164734464, "free_gb": 1.944776704, "total_gb": 7.990116352}
+{"part": "memory", "at": "all graphs captured (4)", "allocated_gb": 4.214094848, "reserved_gb": 4.41450496, "peak_gb": 4.248201728, "free_gb": 1.463005184, "total_gb": 7.990116352}
+{"part": "altmem", "variant": "ours", "extra_weight_gb": 0.0, "request_ms_n64_w1": 3148.0207290649414}
+{"part": "fit", "variant": "ours", "ok": true, "at": "end", "allocated_gb": 4.214094848, "reserved_gb": 4.41450496, "peak_gb": 4.248201728, "free_gb": 1.46051072, "total_gb": 7.990116352}

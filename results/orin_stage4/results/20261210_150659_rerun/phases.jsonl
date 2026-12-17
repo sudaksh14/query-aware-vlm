@@ -1,0 +1,5 @@
+{"mode": "MAXN_SUPER", "phase": "idle", "start": 1796911650.490753132, "end": 1796911665.504249908, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "e2e", "start": 1796911665.507405018, "end": 1796914060.071648862, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "batch_hf_1", "start": 1796914060.075428871, "end": 1796914105.821827990, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "batch_hf_2", "start": 1796914105.824037031, "end": 1796914153.387512809, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "batch_hf_4", "start": 1796914153.389774140, "end": 1796914210.456414429, "rc": 0}

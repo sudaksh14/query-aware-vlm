@@ -1,0 +1,4 @@
+{"mode": "MAXN_SUPER", "phase": "idle", "start": 1796902543.730939861, "end": 1796902553.742617566, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit_inplace", "start": 1796902553.745946394, "end": 1796902601.508626282, "rc": 0}
+{"mode": "15W", "phase": "idle", "start": 1796902623.555169649, "end": 1796902633.566928234, "rc": 0}
+{"mode": "15W", "phase": "memfit_inplace", "start": 1796902633.570144802, "end": 1796902697.217455274, "rc": 0}

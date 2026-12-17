@@ -1,0 +1,14 @@
+{"mode": "MAXN_SUPER", "phase": "idle", "start": 1796899326.070039104, "end": 1796899336.079081095, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "decode", "start": 1796899336.082100415, "end": 1796899815.171946200, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "clip", "start": 1796899815.174045495, "end": 1796899936.716216900, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit_none", "start": 1796899936.717782099, "end": 1796899980.425525283, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit_unmerged", "start": 1796899980.427120467, "end": 1796900025.573925538, "rc": 0}
+{"mode": "MAXN_SUPER", "phase": "memfit_merged", "start": 1796900025.576071042, "end": 1796900044.323699365, "rc": 3}
+{"mode": "MAXN_SUPER", "phase": "venc", "start": 1796900050.761329650, "end": 1796900315.288857490, "rc": 0}
+{"mode": "15W", "phase": "idle", "start": 1796900337.349935660, "end": 1796900347.359152226, "rc": 0}
+{"mode": "15W", "phase": "decode", "start": 1796900347.362412761, "end": 1796901004.654649477, "rc": 0}
+{"mode": "15W", "phase": "clip", "start": 1796901004.656970146, "end": 1796901179.504579181, "rc": 0}
+{"mode": "15W", "phase": "memfit_none", "start": 1796901179.506873573, "end": 1796901238.855784293, "rc": 0}
+{"mode": "15W", "phase": "memfit_unmerged", "start": 1796901238.858308102, "end": 1796901299.702184503, "rc": 0}
+{"mode": "15W", "phase": "memfit_merged", "start": 1796901299.704716728, "end": 1796901366.979323234, "rc": 0}
+{"mode": "15W", "phase": "venc", "start": 1796901377.257459093, "end": 1796901768.084703295, "rc": 0}

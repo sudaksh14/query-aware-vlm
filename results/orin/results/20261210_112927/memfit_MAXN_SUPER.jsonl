@@ -1,0 +1,6 @@
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "out": "results/20261210_112927/memfit_MAXN_SUPER.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.601849344, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged (with base copy)", "allocated_gb": 1.248617472, "reserved_gb": 1.377828864, "peak_gb": 1.29894912, "free_gb": 4.678172672, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.702897664, "reserved_gb": 5.364514816, "peak_gb": 5.313160704, "free_gb": 0.75128832, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.790394368, "reserved_gb": 5.364514816, "peak_gb": 5.313160704, "free_gb": 0.75128832, "total_gb": 7.990116352}
+{"part": "ttft", "encoder_graph_ms": 66.05852890014648, "ssa_switch_ms_median": 196.03587799997513, "encoder_graph_ms_after_switch": 66.06114959716797}

@@ -1,0 +1,19 @@
+G0 summary: results/20261210_130631
+
+=== power mode MAXN_SUPER
+  gemma-3-1b-it: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  31.70 (1.00)  2.00 GB  prefill 40.7 42.9 79.6 197.6  [native]
+    w=0.75 decode  27.58 (0.87)  1.66 GB  prefill 40.3 36.2 56.8 195.1  [native]
+    w=0.5  decode  23.43 (0.74)  1.32 GB  prefill 33.3 30.1 44.7 132.2  [native]
+    w=0.25 decode  19.07 (0.60)  0.98 GB  prefill 26.6 23.7 32.9 92.8  [native]
+  VDD_IN mean power: idle 3267 mW; decode 12911 mW (net 9643)
+
+=== power mode 15W
+  gemma-3-1b-it: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  50.95 (1.00)  2.00 GB  prefill 56.7 68.1 115.6 289.4  [native]
+    w=0.75 decode  44.38 (0.87)  1.66 GB  prefill 49.1 58.8 85.7 293.9  [native]
+    w=0.5  decode  37.82 (0.74)  1.32 GB  prefill 41.0 48.7 69.1 194.3  [native]
+    w=0.25 decode  30.77 (0.60)  0.98 GB  prefill 33.5 38.4 53.5 143.5  [native]
+  VDD_IN mean power: idle 3247 mW; decode 9117 mW (net 5871)
+
+G0 decode: no Qwen3-1.7B w=0.5 point found

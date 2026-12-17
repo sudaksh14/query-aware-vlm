@@ -1,0 +1,15 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "ssa": "inplace", "out": "results/20261210_122845/memfit_MAXN_SUPER_inplace.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.79473408, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged in place (no copy)", "allocated_gb": 0.66980352, "reserved_gb": 0.794820608, "peak_gb": 0.720135168, "free_gb": 5.313159168, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.124083712, "reserved_gb": 4.804575232, "peak_gb": 4.734346752, "free_gb": 1.27115264, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.211580416, "reserved_gb": 4.804575232, "peak_gb": 4.734346752, "free_gb": 1.27115264, "total_gb": 7.990116352}
+{"part": "ttft", "ssa": "inplace", "encoder_graph_ms": 65.72299194335938, "ssa_switch_ms_median": 278.1104559999221, "encoder_graph_ms_after_switch": 65.71478652954102}
+{"part": "ttft", "ssa": "inplace", "N": 576, "prefill_graph_ms": 368.42149353027344, "encoder_graph_ms": 65.72299194335938, "ttft_ms": 434.1444854736328}
+{"part": "ttft", "ssa": "inplace", "N": 144, "prefill_graph_ms": 145.7544708251953, "encoder_graph_ms": 65.72299194335938, "ttft_ms": 211.4774627685547}
+{"part": "ttft", "ssa": "inplace", "N": 36, "prefill_graph_ms": 74.28942489624023, "encoder_graph_ms": 65.72299194335938, "ttft_ms": 140.0124168395996}
+{"part": "ttft", "ssa": "inplace", "N": 9, "prefill_graph_ms": 62.84152030944824, "encoder_graph_ms": 65.72299194335938, "ttft_ms": 128.56451225280762}
+{"part": "decode", "ssa": "inplace", "width": 1.0, "context": 624, "decode_graph_ms": 49.551937103271484}
+{"part": "memory", "at": "all graphs captured", "allocated_gb": 4.276785152, "reserved_gb": 5.00170752, "peak_gb": 4.734346752, "free_gb": 0.805797888, "total_gb": 7.990116352}
+{"part": "fit", "ssa": "inplace", "ok": true}

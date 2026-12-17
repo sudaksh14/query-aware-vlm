@@ -1,0 +1,13 @@
+G0 summary: results/20261210_123513
+
+=== power mode MAXN_SUPER
+  resident 1.7B + CLIP + merged SSA, in-place switch (no copy) + KV: FITS; peak 4.73 GB, min free 0.80 GB; encoder 65.8 ms; decode 49.6 ms/token; switch 180.4 ms
+    TTFT (encoder + prefill) per N: 576: 434 ms, 144: 212 ms, 36: 140 ms, 9: 129 ms
+  VDD_IN mean power: idle 3206 mW; memfit_inplace 15205 mW (net 11999)
+
+=== power mode 15W
+  resident 1.7B + CLIP + merged SSA, in-place switch (no copy) + KV: FITS; peak 4.73 GB, min free 0.75 GB; encoder 90.4 ms; decode 80.1 ms/token; switch 287.0 ms
+    TTFT (encoder + prefill) per N: 576: 632 ms, 144: 315 ms, 36: 208 ms, 9: 188 ms
+  VDD_IN mean power: idle 3260 mW; memfit_inplace 10706 mW (net 7446)
+
+G0 decode: no Qwen3-1.7B w=0.5 point found

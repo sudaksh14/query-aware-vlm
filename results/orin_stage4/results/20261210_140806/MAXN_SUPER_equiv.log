@@ -1,0 +1,14 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+prefix w_p=1.0 decode=[1.0, 1.0, 0.5, 0.5, 0.25]: max rel err per step 6.0e-07 5.9e-07 4.3e-07 3.8e-07 3.4e-07 3.1e-07
+prefix w_p=0.5 decode=[0.5, 0.5, 0.25]: max rel err per step 4.2e-07 3.0e-07 2.2e-07 2.6e-07
+prefix w_p=1.0 decode=[0.75, 0.75, 0.75]: max rel err per step 6.0e-07 6.5e-07 3.3e-07 3.1e-07
+prefix w_p=0.25 decode=[0.25, 0.25]: max rel err per step 2.9e-07 1.8e-07 1.4e-07
+hf     w_p=1.0 decode=[1.0, 1.0, 0.5, 0.5, 0.25]: max rel err per step 4.8e-07 3.3e-07 4.3e-07 3.5e-07 3.9e-07 1.7e-07
+hf     w_p=0.5 decode=[0.5, 0.5, 0.25]: max rel err per step 4.2e-07 4.3e-07 2.2e-07 1.3e-07
+hf     w_p=1.0 decode=[0.75, 0.75, 0.75]: max rel err per step 4.8e-07 3.6e-07 3.8e-07 3.6e-07
+hf     w_p=0.25 decode=[0.25, 0.25]: max rel err per step 2.9e-07 1.9e-07 1.6e-07
+graph tokens [807, 807, 807, 807, 807] eager [807, 807, 807, 807, 807] cur 24/24 KV max diff 0.0e+00 equal: True
+RUNTIME EQUIVALENCE PASS (worst rel err 6.5e-07, tol 0.0002)

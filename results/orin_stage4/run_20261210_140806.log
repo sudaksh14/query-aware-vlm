@@ -1,0 +1,258 @@
+date: 2026-12-10T14:08:06+01:00
+# R36 (release), REVISION: 4.7, GCID: 42132812, BOARD: generic, EABI: aarch64, DATE: Thu Sep 18 22:54:44 UTC 2025
+# KERNEL_VARIANT: oot
+TARGET_USERSPACE_LIB_DIR=nvidia
+TARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia
+torch 2.8.0 cuda 12.6 Orin | transformers 4.51.1
+NV Power Mode: 15W
+0
+               total        used        free      shared  buff/cache   available
+Mem:            7619        1380        5530          19         708        5985
+Swap:          16383         106       16277
+/dev/mmcblk0p1   58G   39G   16G  72% /
+modes=MAXN_SUPER 15W phases=default
+== MAXN_SUPER / idle  14:08:36
+== MAXN_SUPER / equiv  14:08:51
+== MAXN_SUPER / lut_q17  14:09:01
+== MAXN_SUPER / lut_q17_hf  14:13:45
+== MAXN_SUPER / lut_q06  14:15:13
+== MAXN_SUPER / e2e  14:16:37
+   e2e exited 3 (see results/20261210_140806/MAXN_SUPER_e2e.log)
+== MAXN_SUPER / batch_1  14:17:08
+== MAXN_SUPER / batch_2  14:17:51
+== MAXN_SUPER / batch_4  14:18:38
+== MAXN_SUPER / batch_8  14:19:35
+   batch_8 exited 3 (see results/20261210_140806/MAXN_SUPER_batch_8.log)
+== MAXN_SUPER / altmem_ours  14:19:55
+== MAXN_SUPER / altmem_overfill_shared  14:20:20
+   altmem_overfill_shared exited 3 (see results/20261210_140806/MAXN_SUPER_altmem_overfill_shared.log)
+== MAXN_SUPER / altmem_overfill_own  14:20:38
+   altmem_overfill_own exited 3 (see results/20261210_140806/MAXN_SUPER_altmem_overfill_own.log)
+== MAXN_SUPER / altmem_two_models  14:20:56
+   altmem_two_models exited 3 (see results/20261210_140806/MAXN_SUPER_altmem_two_models.log)
+== MAXN_SUPER / altmem_copy_per_width  14:21:24
+   altmem_copy_per_width exited 3 (see results/20261210_140806/MAXN_SUPER_altmem_copy_per_width.log)
+== 15W / idle  14:22:06
+== 15W / lut_q17  14:22:21
+== 15W / e2e  14:29:35
+Stage 4 (no checkpoints) summary: results/20261210_140806
+
+  phase MAXN_SUPER/e2e exited 3
+  phase MAXN_SUPER/batch_8 exited 3
+  phase MAXN_SUPER/altmem_overfill_shared exited 3
+  phase MAXN_SUPER/altmem_overfill_own exited 3
+  phase MAXN_SUPER/altmem_two_models exited 3
+  phase MAXN_SUPER/altmem_copy_per_width exited 3
+
+=================== power mode MAXN_SUPER
+
+Qwen3-0.6B, layout prefix: decode ms/token (burst; ratio to w=1) [GB/s achieved]
+  N= 576: w=1.0: 18.9 (1.00) [68] | w=0.75: 16.2 (0.86) [65] | w=0.5: 13.4 (0.71) [60] | w=0.25: 10.8 (0.57) [52]
+  N= 144: w=1.0: 18.2 (1.00) [68] | w=0.75: 15.7 (0.86) [64] | w=0.5: 13.0 (0.71) [60] | w=0.25: 10.5 (0.58) [52]
+  N=  36: w=1.0: 18.3 (1.00) [67] | w=0.75: 15.8 (0.86) [64] | w=0.5: 13.0 (0.71) [59] | w=0.25: 10.6 (0.58) [51]
+  N=   9: w=1.0: 18.6 (1.00) [66] | w=0.75: 16.0 (0.86) [62] | w=0.5: 13.2 (0.71) [58] | w=0.25: 10.7 (0.58) [50]
+Qwen3-0.6B, layout prefix: prefill ms (graph) by w_p
+  N= 576: w_p=1.0: 159.4 | w_p=0.75: 126.2 | w_p=0.5: 93.5 | w_p=0.25: 57.5
+  N= 144: w_p=1.0: 57.8 | w_p=0.75: 41.4 | w_p=0.5: 29.7 | w_p=0.25: 19.8
+  N=  36: w_p=1.0: 28.9 | w_p=0.75: 23.4 | w_p=0.5: 18.3 | w_p=0.25: 13.6
+  N=   9: w_p=1.0: 23.2 | w_p=0.75: 19.3 | w_p=0.5: 15.8 | w_p=0.25: 12.2
+  graph capture: decode 0.48 s, 11.3 MB each; prefill 0.50 s, 24.4 MB each
+
+Qwen3-1.7B, layout prefix: decode ms/token (burst; ratio to w=1) [GB/s achieved]
+  N= 576: w=1.0: 43.4 (1.00) [82] | w=0.75: 35.7 (0.82) [79] | w=0.5: 26.7 (0.61) [78] | w=0.25: 21.5 (0.49) [63]
+  N= 256: w=1.0: 43.0 (1.00) [82] | w=0.75: 35.3 (0.82) [79] | w=0.5: 26.4 (0.61) [78] | w=0.25: 21.3 (0.49) [63]
+  N= 144: w=1.0: 42.7 (1.00) [82] | w=0.75: 35.1 (0.82) [79] | w=0.5: 26.3 (0.61) [78] | w=0.25: 21.2 (0.50) [63]
+  N=  64: w=1.0: 42.7 (1.00) [82] | w=0.75: 35.1 (0.82) [79] | w=0.5: 26.2 (0.61) [78] | w=0.25: 21.2 (0.50) [63]
+  N=  36: w=1.0: 42.9 (1.00) [81] | w=0.75: 35.2 (0.82) [79] | w=0.5: 26.3 (0.61) [78] | w=0.25: 21.2 (0.50) [63]
+  N=  16: w=1.0: 42.6 (1.00) [82] | w=0.75: 35.0 (0.82) [79] | w=0.5: 26.2 (0.62) [78] | w=0.25: 21.1 (0.50) [63]
+  N=   9: w=1.0: 43.2 (1.00) [80] | w=0.75: 35.5 (0.82) [78] | w=0.5: 26.5 (0.61) [77] | w=0.25: 21.4 (0.50) [62]
+  N=   4: w=1.0: 42.8 (1.00) [81] | w=0.75: 35.2 (0.82) [79] | w=0.5: 26.3 (0.61) [78] | w=0.25: 21.2 (0.50) [63]
+Qwen3-1.7B, layout prefix: prefill ms (graph) by w_p
+  N= 576: w_p=1.0: 346.9 | w_p=0.75: 276.5 | w_p=0.5: 187.0 | w_p=0.25: 119.3
+  N= 256: w_p=1.0: 198.3 | w_p=0.75: 149.4 | w_p=0.5: 119.3 | w_p=0.25: 60.4
+  N= 144: w_p=1.0: 134.6 | w_p=0.75: 105.7 | w_p=0.5: 74.1 | w_p=0.25: 43.0
+  N=  64: w_p=1.0: 71.6 | w_p=0.75: 58.8 | w_p=0.5: 45.8 | w_p=0.25: 27.7
+  N=  36: w_p=1.0: 65.6 | w_p=0.75: 51.6 | w_p=0.5: 37.9 | w_p=0.25: 25.5
+  N=  16: w_p=1.0: 51.6 | w_p=0.75: 42.6 | w_p=0.5: 31.4 | w_p=0.25: 22.4
+  N=   9: w_p=1.0: 50.3 | w_p=0.75: 40.3 | w_p=0.5: 31.5 | w_p=0.25: 21.9
+  N=   4: w_p=1.0: 51.6 | w_p=0.75: 40.3 | w_p=0.5: 31.4 | w_p=0.25: 21.9
+  graph capture: decode 0.50 s, -0.9 MB each; prefill 0.53 s, 14.4 MB each
+
+Qwen3-1.7B, layout hf: decode ms/token (burst; ratio to w=1) [GB/s achieved]
+  N= 576: w=1.0: 42.8 (1.00) [83] | w=0.75: 35.6 (0.83) [79] | w=0.5: 27.7 (0.65) [75] | w=0.25: 20.1 (0.47) [67]
+  N=  36: w=1.0: 42.2 (1.00) [82] | w=0.75: 35.1 (0.83) [79] | w=0.5: 27.3 (0.65) [75] | w=0.25: 19.8 (0.47) [67]
+Qwen3-1.7B, layout hf: prefill ms (graph) by w_p
+  N= 576: w_p=1.0: 341.4 | w_p=0.75: 270.0 | w_p=0.5: 190.2 | w_p=0.25: 119.3
+  N=  36: w_p=1.0: 67.7 | w_p=0.75: 51.5 | w_p=0.5: 41.6 | w_p=0.25: 27.1
+  graph capture: decode 0.51 s, 12.8 MB each; prefill 0.67 s, 27.3 MB each
+
+E4.1 request breakdown, prefill wide (w_p = 1): total ms = enc + prefill + decode; decode share
+  memory weights + kv resident: allocated 4.16 GB, reserved 4.24, free 1.76
+
+E4.3 batched decode: ms/step, tokens/s, KV GB (window N+304)
+  B= 1 N=576 w_d=1.00: 43.4 ms/step, 23 tok/s, KV 0.10 GB
+  B= 1 N=576 w_d=0.75: 35.6 ms/step, 28 tok/s, KV 0.10 GB
+  B= 1 N=576 w_d=0.50: 26.6 ms/step, 38 tok/s, KV 0.10 GB
+  B= 1 N=576 w_d=0.25: 21.4 ms/step, 47 tok/s, KV 0.10 GB
+  B= 1 N=144 w_d=1.00: 42.7 ms/step, 23 tok/s, KV 0.05 GB
+  B= 1 N=144 w_d=0.75: 35.2 ms/step, 28 tok/s, KV 0.05 GB
+  B= 1 N=144 w_d=0.50: 26.2 ms/step, 38 tok/s, KV 0.05 GB
+  B= 1 N=144 w_d=0.25: 21.1 ms/step, 47 tok/s, KV 0.05 GB
+  fit batch1: True  free 0.99 GB 
+  B= 2 N=576 w_d=1.00: 43.7 ms/step, 46 tok/s, KV 0.20 GB
+  B= 2 N=576 w_d=0.75: 45.4 ms/step, 44 tok/s, KV 0.20 GB
+  B= 2 N=576 w_d=0.50: 34.4 ms/step, 58 tok/s, KV 0.20 GB
+  B= 2 N=576 w_d=0.25: 22.8 ms/step, 88 tok/s, KV 0.20 GB
+  B= 2 N=144 w_d=1.00: 42.3 ms/step, 47 tok/s, KV 0.10 GB
+  B= 2 N=144 w_d=0.75: 39.8 ms/step, 50 tok/s, KV 0.10 GB
+  B= 2 N=144 w_d=0.50: 30.7 ms/step, 65 tok/s, KV 0.10 GB
+  B= 2 N=144 w_d=0.25: 21.0 ms/step, 95 tok/s, KV 0.10 GB
+  fit batch2: True  free 0.79 GB 
+  B= 4 N=576 w_d=1.00: 46.6 ms/step, 86 tok/s, KV 0.40 GB
+  B= 4 N=576 w_d=0.75: 56.5 ms/step, 71 tok/s, KV 0.40 GB
+  B= 4 N=576 w_d=0.50: 42.1 ms/step, 95 tok/s, KV 0.40 GB
+  B= 4 N=576 w_d=0.25: 26.7 ms/step, 150 tok/s, KV 0.40 GB
+  B= 4 N=144 w_d=1.00: 43.9 ms/step, 91 tok/s, KV 0.21 GB
+  B= 4 N=144 w_d=0.75: 45.7 ms/step, 88 tok/s, KV 0.21 GB
+  B= 4 N=144 w_d=0.50: 34.8 ms/step, 115 tok/s, KV 0.21 GB
+  B= 4 N=144 w_d=0.25: 23.0 ms/step, 174 tok/s, KV 0.21 GB
+  fit batch4: True  free 0.60 GB 
+  fit batch8: False  free 0.57 GB AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocatio
+
+Deployment alternatives (CLIP + 1.7B + KV + graphs resident, plus the extra weights)
+  {"part": "altmem", "variant": "ours", "extra_weight_gb": 0.0, "request_ms_n64_w1": 3148.02}
+  fit ours: True  free 1.46 GB, peak 4.25 GB 
+  fit overfill_shared: False  free 0.49 GB, peak 5.69 GB RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/opt/pytorch/c10/cuda
+  fit overfill_own: False  free 0.46 GB, peak 5.85 GB RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/opt/pytorch/c10/cuda
+  fit two_models: False  free 0.37 GB, peak 5.54 GB AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocatio
+  fit copy_per_width: False  free 0.60 GB, peak 5.64 GB RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at "/opt/pytorch/c10/cuda
+
+G2 latency: 1.7B w=0.25 21.5 ms/token vs dense 0.6B 18.9; 1.7B w=0.5 26.7
+
+=================== power mode 15W
+
+Qwen3-1.7B, layout prefix: decode ms/token (burst; ratio to w=1) [GB/s achieved]
+  N= 576: w=1.0: 70.4 (1.00) [50] | w=0.75: 57.8 (0.82) [49] | w=0.5: 43.1 (0.61) [48] | w=0.25: 34.6 (0.49) [39]
+  N= 256: w=1.0: 69.6 (1.00) [50] | w=0.75: 57.1 (0.82) [49] | w=0.5: 42.6 (0.61) [48] | w=0.25: 34.3 (0.49) [39]
+  N= 144: w=1.0: 69.2 (1.00) [50] | w=0.75: 56.9 (0.82) [49] | w=0.5: 42.5 (0.61) [48] | w=0.25: 34.2 (0.49) [39]
+  N=  64: w=1.0: 69.1 (1.00) [50] | w=0.75: 56.7 (0.82) [49] | w=0.5: 42.4 (0.61) [48] | w=0.25: 34.1 (0.49) [39]
+  N=  36: w=1.0: 69.4 (1.00) [50] | w=0.75: 57.0 (0.82) [49] | w=0.5: 42.6 (0.61) [48] | w=0.25: 34.3 (0.49) [39]
+  N=  16: w=1.0: 68.9 (1.00) [50] | w=0.75: 56.6 (0.82) [49] | w=0.5: 42.3 (0.61) [48] | w=0.25: 34.1 (0.49) [39]
+  N=   9: w=1.0: 70.0 (1.00) [50] | w=0.75: 57.5 (0.82) [48] | w=0.5: 42.9 (0.61) [48] | w=0.25: 34.6 (0.49) [39]
+  N=   4: w=1.0: 69.3 (1.00) [50] | w=0.75: 56.9 (0.82) [49] | w=0.5: 42.5 (0.61) [48] | w=0.25: 34.2 (0.49) [39]
+Qwen3-1.7B, layout prefix: prefill ms (graph) by w_p
+  N= 576: w_p=1.0: 510.5 | w_p=0.75: 398.7 | w_p=0.5: 283.6 | w_p=0.25: 181.5
+  N= 256: w_p=1.0: 299.3 | w_p=0.75: 225.8 | w_p=0.5: 185.3 | w_p=0.25: 92.6
+  N= 144: w_p=1.0: 203.1 | w_p=0.75: 157.2 | w_p=0.5: 113.2 | w_p=0.25: 64.5
+  N=  64: w_p=1.0: 107.0 | w_p=0.75: 85.4 | w_p=0.5: 65.8 | w_p=0.25: 44.9
+  N=  36: w_p=1.0: 96.5 | w_p=0.75: 77.5 | w_p=0.5: 60.1 | w_p=0.25: 41.3
+  N=  16: w_p=1.0: 82.0 | w_p=0.75: 66.6 | w_p=0.5: 50.3 | w_p=0.25: 35.9
+  N=   9: w_p=1.0: 80.3 | w_p=0.75: 64.9 | w_p=0.5: 50.8 | w_p=0.25: 35.2
+  N=   4: w_p=1.0: 79.1 | w_p=0.75: 64.2 | w_p=0.5: 50.9 | w_p=0.25: 35.3
+  graph capture: decode 0.60 s, -0.9 MB each; prefill 0.67 s, 14.4 MB each
+
+E4.1 request breakdown, prefill wide (w_p = 1): total ms = enc + prefill + decode; decode share
+  N=576 w_d=1.00 n=  1:    601.4 = 91.4 + 509.9 + 0.0  (enc 15%, dec 0%)
+  N=576 w_d=1.00 n= 16:   1655.9 = 91.4 + 509.9 + 1054.6  (enc 6%, dec 64%)
+  N=576 w_d=1.00 n= 64:   5030.4 = 91.4 + 509.8 + 4429.2  (enc 2%, dec 88%)
+  N=576 w_d=1.00 n=256:  18519.7 = 91.4 + 509.9 + 17918.4  (enc 0%, dec 97%)
+  N=576 w_d=0.75 n=  1:    601.2 = 91.4 + 509.9 + 0.0  (enc 15%, dec 0%)
+  N=576 w_d=0.75 n= 16:   1467.2 = 91.4 + 509.9 + 865.9  (enc 6%, dec 59%)
+  N=576 w_d=0.75 n= 64:   4237.5 = 91.4 + 509.9 + 3636.2  (enc 2%, dec 86%)
+  N=576 w_d=0.75 n=256:  15311.2 = 91.4 + 509.9 + 14709.9  (enc 1%, dec 96%)
+  N=576 w_d=0.50 n=  1:    601.3 = 91.4 + 509.9 + 0.0  (enc 15%, dec 0%)
+  N=576 w_d=0.50 n= 16:   1247.5 = 91.3 + 509.9 + 646.3  (enc 7%, dec 52%)
+  N=576 w_d=0.50 n= 64:   3315.6 = 91.4 + 509.9 + 2714.3  (enc 3%, dec 82%)
+  N=576 w_d=0.50 n=256:  11580.3 = 91.4 + 509.9 + 10979.0  (enc 1%, dec 95%)
+  N=576 w_d=0.25 n=  1:    601.3 = 91.4 + 509.9 + 0.0  (enc 15%, dec 0%)
+  N=576 w_d=0.25 n= 16:   1119.7 = 91.4 + 509.8 + 518.5  (enc 8%, dec 46%)
+  N=576 w_d=0.25 n= 64:   2778.8 = 91.4 + 509.9 + 2177.4  (enc 3%, dec 78%)
+  N=576 w_d=0.25 n=256:   9409.1 = 91.4 + 509.9 + 8807.7  (enc 1%, dec 94%)
+  N=144 w_d=1.00 n=  1:    294.8 = 91.4 + 203.5 + 0.0  (enc 31%, dec 0%)
+  N=144 w_d=1.00 n= 16:   1332.8 = 91.4 + 203.5 + 1038.0  (enc 7%, dec 78%)
+  N=144 w_d=1.00 n= 64:   4654.3 = 91.4 + 203.4 + 4359.5  (enc 2%, dec 94%)
+  N=144 w_d=1.00 n=256:  17936.8 = 91.5 + 203.4 + 17642.0  (enc 1%, dec 98%)
+  N=144 w_d=0.75 n=  1:    294.8 = 91.4 + 203.4 + 0.0  (enc 31%, dec 0%)
+  N=144 w_d=0.75 n= 16:   1147.7 = 91.4 + 203.5 + 852.8  (enc 8%, dec 74%)
+  N=144 w_d=0.75 n= 64:   3876.2 = 91.4 + 203.5 + 3581.4  (enc 2%, dec 92%)
+  N=144 w_d=0.75 n=256:  14786.2 = 91.5 + 203.5 + 14491.3  (enc 1%, dec 98%)
+  N=144 w_d=0.50 n=  1:    294.9 = 91.4 + 203.5 + 0.0  (enc 31%, dec 0%)
+  N=144 w_d=0.50 n= 16:    931.4 = 91.4 + 203.5 + 636.5  (enc 10%, dec 68%)
+  N=144 w_d=0.50 n= 64:   2967.9 = 91.4 + 203.4 + 2673.1  (enc 3%, dec 90%)
+  N=144 w_d=0.50 n=256:  11110.0 = 91.4 + 203.5 + 10815.1  (enc 1%, dec 97%)
+  N=144 w_d=0.25 n=  1:    294.8 = 91.4 + 203.5 + 0.0  (enc 31%, dec 0%)
+  N=144 w_d=0.25 n= 16:    807.1 = 91.4 + 203.5 + 512.2  (enc 11%, dec 63%)
+  N=144 w_d=0.25 n= 64:   2446.0 = 91.4 + 203.5 + 2151.1  (enc 4%, dec 88%)
+  N=144 w_d=0.25 n=256:   8995.2 = 91.4 + 203.5 + 8700.3  (enc 1%, dec 97%)
+  N= 36 w_d=1.00 n=  1:    188.1 = 91.4 + 96.7 + 0.0  (enc 49%, dec 0%)
+  N= 36 w_d=1.00 n= 16:   1228.7 = 91.4 + 96.7 + 1040.7  (enc 7%, dec 85%)
+  N= 36 w_d=1.00 n= 64:   4558.4 = 91.4 + 96.7 + 4370.4  (enc 2%, dec 96%)
+  N= 36 w_d=1.00 n=256:  17873.1 = 91.4 + 96.7 + 17685.1  (enc 1%, dec 99%)
+  N= 36 w_d=0.75 n=  1:    188.0 = 91.4 + 96.7 + 0.0  (enc 49%, dec 0%)
+  N= 36 w_d=0.75 n= 16:   1042.7 = 91.4 + 96.7 + 854.6  (enc 9%, dec 82%)
+  N= 36 w_d=0.75 n= 64:   3776.9 = 91.4 + 96.7 + 3588.9  (enc 2%, dec 95%)
+  N= 36 w_d=0.75 n=256:  14708.6 = 91.3 + 96.7 + 14520.6  (enc 1%, dec 99%)
+  N= 36 w_d=0.50 n=  1:    188.1 = 91.4 + 96.7 + 0.0  (enc 49%, dec 0%)
+  N= 36 w_d=0.50 n= 16:    826.4 = 91.4 + 96.7 + 638.4  (enc 11%, dec 77%)
+  N= 36 w_d=0.50 n= 64:   2868.6 = 91.4 + 96.6 + 2680.6  (enc 3%, dec 93%)
+  N= 36 w_d=0.50 n=256:  11029.7 = 91.4 + 96.7 + 10841.7  (enc 1%, dec 98%)
+  N= 36 w_d=0.25 n=  1:    188.1 = 91.4 + 96.7 + 0.0  (enc 49%, dec 0%)
+  N= 36 w_d=0.25 n= 16:    701.0 = 91.4 + 96.7 + 512.9  (enc 13%, dec 73%)
+  N= 36 w_d=0.25 n= 64:   2341.7 = 91.3 + 96.6 + 2153.7  (enc 4%, dec 92%)
+  N= 36 w_d=0.25 n=256:   8901.8 = 91.4 + 96.7 + 8713.7  (enc 1%, dec 98%)
+  N=  9 w_d=1.00 n=  1:    171.8 = 91.4 + 80.4 + 0.0  (enc 53%, dec 0%)
+  N=  9 w_d=1.00 n= 16:   1220.9 = 91.4 + 80.4 + 1049.1  (enc 7%, dec 86%)
+  N=  9 w_d=1.00 n= 64:   4577.6 = 91.4 + 80.4 + 4405.8  (enc 2%, dec 96%)
+  N=  9 w_d=1.00 n=256:  17999.9 = 91.4 + 80.4 + 17828.0  (enc 1%, dec 99%)
+  N=  9 w_d=0.75 n=  1:    171.9 = 91.4 + 80.4 + 0.0  (enc 53%, dec 0%)
+  N=  9 w_d=0.75 n= 16:   1033.6 = 91.4 + 80.4 + 861.7  (enc 9%, dec 83%)
+  N=  9 w_d=0.75 n= 64:   3790.9 = 91.4 + 80.4 + 3619.1  (enc 2%, dec 95%)
+  N=  9 w_d=0.75 n=256:  14817.7 = 91.4 + 80.4 + 14645.9  (enc 1%, dec 99%)
+  N=  9 w_d=0.50 n=  1:    171.8 = 91.4 + 80.4 + 0.0  (enc 53%, dec 0%)
+  N=  9 w_d=0.50 n= 16:    815.7 = 91.4 + 80.4 + 643.9  (enc 11%, dec 79%)
+  N=  9 w_d=0.50 n= 64:   2875.3 = 91.4 + 80.4 + 2703.5  (enc 3%, dec 94%)
+  N=  9 w_d=0.50 n=256:  11110.0 = 91.3 + 80.4 + 10938.2  (enc 1%, dec 98%)
+  N=  9 w_d=0.25 n=  1:    171.8 = 91.4 + 80.4 + 0.0  (enc 53%, dec 0%)
+  N=  9 w_d=0.25 n= 16:    689.5 = 91.4 + 80.4 + 517.7  (enc 13%, dec 75%)
+  N=  9 w_d=0.25 n= 64:   2345.8 = 91.4 + 80.4 + 2173.9  (enc 4%, dec 93%)
+  N=  9 w_d=0.25 n=256:   8964.9 = 91.4 + 80.4 + 8793.1  (enc 1%, dec 98%)
+  G0 encoder-swap rule (CLIP > 35% of end-to-end at N=36, w=0.5): n=1: 49%, n=16: 11%, n=64: 3%, n=256: 1%
+
+E2.11 uniform-narrow (w_p = w_d) vs prefill-wide: prefill ms, request total ms (n = 64)
+  N=576 w=0.75: prefill 399.6 vs 509.9 (0.78x); total 4127 vs 4238 (0.97x)
+  N=576 w=0.50: prefill 283.9 vs 509.9 (0.56x); total 3089 vs 3316 (0.93x)
+  N=576 w=0.25: prefill 182.4 vs 509.9 (0.36x); total 2451 vs 2779 (0.88x)
+  N=144 w=0.75: prefill 157.8 vs 203.5 (0.78x); total 3830 vs 3876 (0.99x)
+  N=144 w=0.50: prefill 113.7 vs 203.4 (0.56x); total 2878 vs 2968 (0.97x)
+  N=144 w=0.25: prefill 64.7 vs 203.5 (0.32x); total 2307 vs 2446 (0.94x)
+  N= 36 w=0.75: prefill 77.7 vs 96.7 (0.80x); total 3758 vs 3777 (0.99x)
+  N= 36 w=0.50: prefill 59.9 vs 96.6 (0.62x); total 2832 vs 2869 (0.99x)
+  N= 36 w=0.25: prefill 41.4 vs 96.6 (0.43x); total 2287 vs 2342 (0.98x)
+  N=  9 w=0.75: prefill 64.9 vs 80.4 (0.81x); total 3775 vs 3791 (1.00x)
+  N=  9 w=0.50: prefill 51.0 vs 80.4 (0.63x); total 2846 vs 2875 (0.99x)
+  N=  9 w=0.25: prefill 35.3 vs 80.4 (0.44x); total 2301 vs 2346 (0.98x)
+  memory weights + kv resident: allocated 4.16 GB, reserved 4.24, free 2.10
+  memory all graphs captured (21): allocated 4.36 GB, reserved 4.78, free 0.71
+  memory end: allocated 4.45 GB, reserved 4.99, free 0.51
+  33 graphs captured in 23.3 s, 753 MB reserved by capture
+
+Energy per request (n = 64), VDD_IN minus idle 3.29 W (approximate)
+  N=576 w_d=1.00: 5031 ms/request, 9.74 W net, 49.01 J/request net (65.58 J gross) [171 samples]
+  N=576 w_d=0.75: 4238 ms/request, 9.57 W net, 40.55 J/request net (54.50 J gross) [189 samples]
+  N=576 w_d=0.50: 3316 ms/request, 9.37 W net, 31.08 J/request net (42.00 J gross) [199 samples]
+  N=576 w_d=0.25: 2779 ms/request, 8.90 W net, 24.75 J/request net (33.90 J gross) [190 samples]
+  N=144 w_d=1.00: 4655 ms/request, 9.67 W net, 44.99 J/request net (60.32 J gross) [200 samples]
+  N=144 w_d=0.75: 3877 ms/request, 9.47 W net, 36.70 J/request net (49.47 J gross) [200 samples]
+  N=144 w_d=0.50: 2968 ms/request, 9.22 W net, 27.35 J/request net (37.13 J gross) [181 samples]
+  N=144 w_d=0.25: 2446 ms/request, 8.66 W net, 21.17 J/request net (29.23 J gross) [190 samples]
+  N= 36 w_d=1.00: 4559 ms/request, 9.61 W net, 43.79 J/request net (58.80 J gross) [200 samples]
+  N= 36 w_d=0.75: 3777 ms/request, 9.40 W net, 35.50 J/request net (47.94 J gross) [200 samples]
+  N= 36 w_d=0.50: 2869 ms/request, 9.14 W net, 26.23 J/request net (35.68 J gross) [157 samples]
+  N= 36 w_d=0.25: 2342 ms/request, 8.52 W net, 19.97 J/request net (27.68 J gross) [181 samples]
+  N=  9 w_d=1.00: 4578 ms/request, 9.54 W net, 43.68 J/request net (58.76 J gross) [199 samples]
+  N=  9 w_d=0.75: 3791 ms/request, 9.33 W net, 35.38 J/request net (47.87 J gross) [198 samples]
+  N=  9 w_d=0.50: 2875 ms/request, 9.03 W net, 25.97 J/request net (35.44 J gross) [170 samples]
+  N=  9 w_d=0.25: 2346 ms/request, 8.43 W net, 19.78 J/request net (27.50 J gross) [180 samples]
+STAGE4 RUN DONE 2026-12-10T15:06:38+01:00 -> results/20261210_140806

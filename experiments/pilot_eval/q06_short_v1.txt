@@ -1,0 +1,48 @@
+# 0.6B pilot, short-answer group (FlexLLaVA's five: mme, pope, scienceqa_img, textvqa_val, gqa), batch 1, bf16.
+# CKPT N W_P W_D [EXTRA_ARGS]. Stage 1 first (G1, E1.2, E1.6, zero-shot pooling control), then the elastic runs.
+
+# G1 reference + zero-shot pooling control (dense model never trained on pooled tokens)
+q06-sft-dense576 576 1.0 1.0
+q06-sft-dense576 144 1.0 1.0
+q06-sft-dense576 36 1.0 1.0
+q06-sft-dense576 9 1.0 1.0
+# G1 token-only model, M3 frozen CLIP (encoder priority 1)
+q06-sft-m3 576 1.0 1.0
+q06-sft-m3 144 1.0 1.0
+q06-sft-m3 36 1.0 1.0
+q06-sft-m3 9 1.0 1.0
+# E1.6 trained CLIP (priority 2)
+q06-sft-m3full 576 1.0 1.0
+q06-sft-m3full 144 1.0 1.0
+q06-sft-m3full 36 1.0 1.0
+q06-sft-m3full 9 1.0 1.0
+# E1.6 SSA, merged and switched in place (priority 4)
+q06-sft-m3ssa 576 1.0 1.0 ssa_merge=inplace
+q06-sft-m3ssa 144 1.0 1.0 ssa_merge=inplace
+q06-sft-m3ssa 36 1.0 1.0 ssa_merge=inplace
+q06-sft-m3ssa 9 1.0 1.0 ssa_merge=inplace
+# E1.2 one random scale per sample
+q06-sft-m3one 576 1.0 1.0
+q06-sft-m3one 144 1.0 1.0
+q06-sft-m3one 36 1.0 1.0
+q06-sft-m3one 9 1.0 1.0
+
+# Elastic runs (E2.5 samplers, E2.7 reordering): full point across N, plus the uniform-narrow half-width subnet.
+# Decode width alone barely shows on these short answers (the first token comes from the full-width prefill);
+# the asymmetric points go with the long-answer group.
+q06-el-nemotron 576 1.0 1.0
+q06-el-nemotron 144 1.0 1.0
+q06-el-nemotron 36 1.0 1.0
+q06-el-nemotron 576 0.5 0.5
+q06-el-hydra 576 1.0 1.0
+q06-el-hydra 144 1.0 1.0
+q06-el-hydra 36 1.0 1.0
+q06-el-hydra 576 0.5 0.5
+q06-el-sandwich 576 1.0 1.0
+q06-el-sandwich 144 1.0 1.0
+q06-el-sandwich 36 1.0 1.0
+q06-el-sandwich 576 0.5 0.5
+q06-el-nemotron-noreorder 576 1.0 1.0
+q06-el-nemotron-noreorder 144 1.0 1.0
+q06-el-nemotron-noreorder 36 1.0 1.0
+q06-el-nemotron-noreorder 576 0.5 0.5

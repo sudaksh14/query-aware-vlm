@@ -1,0 +1,13 @@
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "ssa": "merged", "out": "results/20261210_122845/memfit_15W_merged.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.87880448, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged (with base copy)", "allocated_gb": 1.248617472, "reserved_gb": 1.377828864, "peak_gb": 1.29894912, "free_gb": 4.871016448, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.702897664, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.819019776, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.790394368, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.819019776, "total_gb": 7.990116352}
+{"part": "ttft", "ssa": "merged", "encoder_graph_ms": 91.05959701538086, "ssa_switch_ms_median": 314.4379489995117, "encoder_graph_ms_after_switch": 91.04748916625977}
+{"part": "ttft", "ssa": "merged", "N": 576, "prefill_graph_ms": 541.8652954101562, "encoder_graph_ms": 91.05959701538086, "ttft_ms": 632.9248924255371}
+{"part": "ttft", "ssa": "merged", "N": 144, "prefill_graph_ms": 225.27950286865234, "encoder_graph_ms": 91.05959701538086, "ttft_ms": 316.3390998840332}
+{"part": "ttft", "ssa": "merged", "N": 36, "prefill_graph_ms": 117.24579238891602, "encoder_graph_ms": 91.05959701538086, "ttft_ms": 208.30538940429688}
+{"part": "ttft", "ssa": "merged", "N": 9, "prefill_graph_ms": 97.69222259521484, "encoder_graph_ms": 91.05959701538086, "ttft_ms": 188.7518196105957}
+{"part": "decode", "ssa": "merged", "width": 1.0, "context": 624, "decode_graph_ms": 80.09595489501953}
+{"part": "memory", "at": "all graphs captured", "allocated_gb": 4.855599104, "reserved_gb": 5.584715776, "peak_gb": 5.313160704, "free_gb": 0.468082688, "total_gb": 7.990116352}
+{"part": "fit", "ssa": "merged", "ok": true}

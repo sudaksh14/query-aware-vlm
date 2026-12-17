@@ -1,0 +1,8 @@
+{"meta": true, "script": "g0_memfit", "device": "Orin", "torch": "2.8.0", "transformers": "4.51.1", "host": "jetson-desktop", "args": {"llm": "/home/jetson/qavlm_g0/configs/Qwen3-1.7B", "vision": "/home/jetson/qavlm_g0/configs/clip-vit-large-patch14-336", "prompt": 48, "answer": 128, "ssa": "merged", "out": "results/20261210_122845/memfit_MAXN_SUPER_merged.jsonl"}}
+{"part": "memory", "at": "start", "allocated_gb": 0.0, "reserved_gb": 0.0, "peak_gb": 0.0, "free_gb": 5.846130688, "total_gb": 7.990116352}
+{"part": "memory", "at": "clip+ssa merged (with base copy)", "allocated_gb": 1.248617472, "reserved_gb": 1.377828864, "peak_gb": 1.29894912, "free_gb": 4.720734208, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ llm + projector", "allocated_gb": 4.702897664, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.800985088, "total_gb": 7.990116352}
+{"part": "memory", "at": "+ static kv cache", "allocated_gb": 4.790394368, "reserved_gb": 5.387583488, "peak_gb": 5.313160704, "free_gb": 0.800985088, "total_gb": 7.990116352}
+{"part": "ttft", "ssa": "merged", "encoder_graph_ms": 65.84075164794922, "ssa_switch_ms_median": 196.3609450003787, "encoder_graph_ms_after_switch": 65.86022567749023}
+{"part": "memory", "at": "at failure", "allocated_gb": 4.8238464, "reserved_gb": 5.521801216, "peak_gb": 5.313160704, "free_gb": 0.606859264, "total_gb": 7.990116352}
+{"part": "fit", "ssa": "merged", "ok": false, "error": "AcceleratorError: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging cons"}

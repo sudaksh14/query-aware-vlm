@@ -1,0 +1,57 @@
+G0 summary: results/20261210_114137
+
+=== power mode MAXN_SUPER
+  Qwen3-0.6B: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  24.81 (1.00)  1.19 GB  prefill 32.1 30.5 57.8 179.0  [native]
+    w=0.75 decode  21.03 (0.85)  0.97 GB  prefill 26.8 26.3 46.6 144.2  [native]
+    w=0.5  decode  17.38 (0.70)  0.75 GB  prefill 21.6 20.1 32.2 102.8  [native]
+    w=0.25 decode  12.80 (0.52)  0.53 GB  prefill 16.2 14.7 21.6 62.7  [native]
+  Qwen3-1.7B: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  48.14 (1.00)  3.44 GB  prefill 53.9 64.4 135.7 364.0  [native]
+    w=0.75 decode  39.75 (0.83)  2.74 GB  prefill 42.7 51.6 98.0 285.0  [native]
+    w=0.5  decode  30.27 (0.63)  2.03 GB  prefill 32.6 40.3 72.6 197.5  [native]  <- G0 PASS (<= 0.7)
+    w=0.25 decode  21.39 (0.44)  1.33 GB  prefill 30.5 27.6 43.6 124.2  [native]
+  gemma-3-1b-it: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  30.94 (1.00)  2.00 GB  prefill 34.6 41.3 76.0 195.9  [all_full]
+    w=0.75 decode  26.87 (0.87)  1.66 GB  prefill 39.3 35.3 56.7 193.9  [all_full]
+    w=0.5  decode  22.56 (0.73)  1.32 GB  prefill 32.3 29.2 44.0 132.1  [all_full]
+    w=0.25 decode  17.86 (0.58)  0.98 GB  prefill 25.6 22.8 31.9 93.9  [all_full]
+  (4 points with errors, e.g. configs/gemma-3-1b-it w=0.25: RuntimeError('The expanded size of the tensor (632) must match the existing size (624) at )
+  CLIP-L/336: frozen = merged SSA 64.7 ms graph / 65.3 eager; unmerged SSA graph r8 82.4, r16 82.5, r32 83.5, r64 85.9; budget switch (re-merge from base copy) 194.4 ms
+  resident 1.7B + CLIP (frozen or trained) + KV: FITS; peak 4.67 GB, min free 0.90 GB; encoder 66.2 ms; decode 49.5 ms/token; switch nan ms
+    TTFT (encoder + prefill) per N: 576: 436 ms, 144: 212 ms, 36: 143 ms, 9: 129 ms
+  resident 1.7B + CLIP + LoRA factors (unmerged) + KV: FITS; peak 4.73 GB, min free 0.80 GB; encoder 84.7 ms; decode 49.5 ms/token; switch 0.5 ms
+    TTFT (encoder + prefill) per N: 576: 454 ms, 144: 231 ms, 36: 161 ms, 9: 148 ms
+  resident 1.7B + CLIP + merged SSA + base copy + KV: OOM; peak 5.31 GB, min free 0.72 GB; encoder nan ms; decode nan ms/token; switch nan ms
+  vision encoders (graph ms, x CLIP): CLIP-336 65.0; MNv5@256 41.9 (0.64x), MNv5@512 164.0 (2.52x), MNv5@768 505.8 (7.78x)
+  VDD_IN mean power: idle 3313 mW; decode 13600 mW (net 10287), clip 19104 mW (net 15791), memfit_none 15138 mW (net 11825), memfit_unmerged 15125 mW (net 11813), memfit_merged 5487 mW (net 2174), venc 18151 mW (net 14838)
+
+=== power mode 15W
+  Qwen3-0.6B: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  40.15 (1.00)  1.19 GB  prefill 39.7 49.5 88.9 273.2  [native]
+    w=0.75 decode  34.01 (0.85)  0.97 GB  prefill 33.6 42.6 75.6 220.6  [native]
+    w=0.5  decode  28.01 (0.70)  0.75 GB  prefill 26.9 32.7 52.6 160.0  [native]
+    w=0.25 decode  20.65 (0.51)  0.53 GB  prefill 20.9 23.9 35.0 99.9  [native]
+  Qwen3-1.7B: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  77.87 (1.00)  3.44 GB  prefill 84.7 101.5 208.8 532.5  [native]
+    w=0.75 decode  64.23 (0.82)  2.74 GB  prefill 67.0 82.8 147.4 421.2  [native]
+    w=0.5  decode  48.98 (0.63)  2.03 GB  prefill 52.3 62.0 106.5 294.4  [native]  <- G0 PASS (<= 0.7)
+    w=0.25 decode  34.66 (0.45)  1.33 GB  prefill 36.7 44.7 69.9 186.1  [native]
+  gemma-3-1b-it: decode ms/token at N=576 (ratio to w=1), prefill ms at N=[9, 36, 144, 576]
+    w=1.0  decode  49.72 (1.00)  2.00 GB  prefill 55.4 66.9 114.0 287.0  [all_full]
+    w=0.75 decode  43.11 (0.87)  1.66 GB  prefill 47.6 57.3 83.9 292.1  [all_full]
+    w=0.5  decode  36.35 (0.73)  1.32 GB  prefill 39.6 47.3 67.4 192.4  [all_full]
+    w=0.25 decode  28.90 (0.58)  0.98 GB  prefill 32.1 37.0 51.9 141.4  [all_full]
+  (4 points with errors, e.g. configs/gemma-3-1b-it w=0.25: RuntimeError('The expanded size of the tensor (632) must match the existing size (624) at )
+  CLIP-L/336: frozen = merged SSA 88.7 ms graph / 91.3 eager; unmerged SSA graph r8 121.4, r16 121.5, r32 121.9, r64 123.6; budget switch (re-merge from base copy) 310.7 ms
+  resident 1.7B + CLIP (frozen or trained) + KV: FITS; peak 4.67 GB, min free 0.85 GB; encoder 91.4 ms; decode 80.1 ms/token; switch nan ms
+    TTFT (encoder + prefill) per N: 576: 634 ms, 144: 317 ms, 36: 209 ms, 9: 189 ms
+  resident 1.7B + CLIP + LoRA factors (unmerged) + KV: FITS; peak 4.73 GB, min free 0.76 GB; encoder 124.8 ms; decode 80.1 ms/token; switch 0.5 ms
+    TTFT (encoder + prefill) per N: 576: 667 ms, 144: 350 ms, 36: 242 ms, 9: 222 ms
+  resident 1.7B + CLIP + merged SSA + base copy + KV: FITS; peak 5.31 GB, min free 0.43 GB; encoder 91.9 ms; decode 80.1 ms/token; switch 315.2 ms
+    TTFT (encoder + prefill) per N: 576: 634 ms, 144: 318 ms, 36: 209 ms, 9: 190 ms
+  vision encoders (graph ms, x CLIP): CLIP-336 89.7; MNv5@256 67.7 (0.75x), MNv5@512 257.3 (2.87x), MNv5@768 775.9 (8.65x)
+  VDD_IN mean power: idle 3373 mW; decode 9493 mW (net 6121), clip 12049 mW (net 8676), memfit_none 10448 mW (net 7075), memfit_unmerged 10431 mW (net 7058), memfit_merged 10338 mW (net 6966), venc 11501 mW (net 8128)
+
+G0 decode [MAXN_SUPER]: Qwen3-1.7B w=0.5 / w=1 = 0.63 -> PASS
+G0 decode [15W]: Qwen3-1.7B w=0.5 / w=1 = 0.63 -> PASS
