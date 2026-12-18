@@ -897,3 +897,61 @@ Job **28810** `fid_axes`: q06-el-nemotron, N = 576, w_p = 1, w_d in {0.75, 0.5, 
 1000 images, output `eval_logs/q06-el-nemotron/fidelity_axes/N576/`; unit tests first. Pending for a GPU node (after
 28807-28809, ~15:30). Caveat: the model was trained with both axes narrowed together, so single-axis numbers show
 how much quality is recoverable, not what a dedicated FFN-only model would reach.
+
+## 2026-12-18: sampler fidelity (28807-28809), heads-vs-FFN diagnostic (28810), recipe proposal; IvI 337402 failed
+
+All four jobs done, no errors (28810: 15 unit tests pass). N = 576, 1000 COCO val images, KL to each model's own
+full point (teacher-forced) / top-1 agreement; `eval_logs/<ckpt>/fidelity{,_axes}/N576/summary.json` on DAS-6.
+
+**Samplers, full-width prefill (w_p = 1):**
+
+| Run | train cost | full point avg vs init | w_d 0.75 | 0.5 | 0.25 | capped at 0.25 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nemotron (KD only, per sample) | 1x | -0.2 to -0.7 | 0.241 / 73.5% | 0.654 / 58.8% | 1.614 / 42.7% | 53% |
+| HydraLLM (CE + 0.2 KD, per batch) | 1x | -0.3 to -0.4 | **0.241 / 74.2%** | **0.604 / 60.8%** | 1.443 / 44.4% | 33% |
+| Sandwich (4 copies, CE + 0.5 KD) | 4.3x | **+0.7 to +1.0** | 0.285 / 71.9% | 0.700 / 57.7% | **1.275 / 47.1%** | 31% |
+| Nemotron, no importance reorder | 1x | ~0 | 0.380 / 68.4% | 0.939 / 53.1% | 2.340 / 34.7% | 3% (0.5: 23%) |
+
+- Full-width prefill beats narrow-both in all four runs at every width (KL 8-12% lower; no-reorder up to 24%).
+- Reordering is essential: without it KL is +45 to +58%.
+- HydraLLM is best in 0.5-1; sandwich only at 0.25 and on the full point, at 4.3x cost.
+
+**Heads vs FFN (q06-el-nemotron, w_p = 1, KL):** w_d 0.75: both 0.241, FFN only 0.183, heads only 0.181; 0.5: 0.654 /
+0.631 / 0.679; 0.25: 1.614 / 1.947 / 2.549. At 0.5 the loss is the FFN width (FFN-only ~ both); keeping heads full
+buys back 0.02 KL. Heads below half width are the most fragile (0.25 heads only: 25% top-1). Single-axis points
+are off the training distribution (joint-trained model), so they bound, not measure, a dedicated FFN-only model.
+- Matched latency (Orin 1.7B LUT, MAXN): FFN-only 0.5 is estimated ~0.70x (~30 ms/token); joint narrowing at the
+  same latency interpolates to KL ~0.48 vs 0.63 measured for FFN-only, and FFN-only cannot go below ~0.55-0.65x.
+  **Keep heads + FFN joint.**
+- KL added per ms/token saved (HydraLLM KL, Orin 1.7B LUT 43.4 / 35.7 / 26.7 / 21.5 ms): 1 -> 0.75: 0.031;
+  0.75 -> 0.5: 0.040; 0.5 -> 0.25: **0.16** (4x worse, plus 30-50% repetition loops). The knee is at 0.5.
+
+**Narrow-decode supervision (CPU job 28813, `experiments/pilot_eval/answer_len_stats_das6.sh`):** final answers in
+LLaVA-665K (Qwen3 tokens incl. <|im_end|>): median 6, mean 58; 40% <= 2 tokens, 41% >= 16, 27% >= 64. The narrow
+path gets 57 supervised logits per sample on average, so starvation is not the cause of the weak narrow decode;
+capacity is.
+
+**Recipe proposal for the 1.7B elastic stage (not yet run):** M3 init (trained CLIP, one scale, N {576,144,36}) ->
+importance reorder -> HydraLLM sampler, heads + FFN joint, widths {1, 0.875, 0.75, 0.625, 0.5} (0.25 dropped),
+w_p = 1 only (p_uniform_narrow 0), CE + 0.2 KD. Sandwich at 1.7B would be ~4.3x the elastic stage (> 150 h on node205).
+
+**IvI 337402 (sft_q17_m3) failed** 2026-12-17 20:52 after 1 min (it started far earlier than the 2027-02-03 estimate):
+the `train_ivi.sh` data check found `ocr_vqa/images/689852649.jpg` missing. The file is missing on DAS-6 too (both
+have 207566 ocr_vqa images) and the loader skips it, as every DAS-6 run did. Check relaxed to fail only on > 10
+missing; resubmitted as **338369** (same arguments; the script copies the final checkpoint to DAS-6 itself), copy
+job 337416 cancelled. DAS-6 28778 (1.7B dense SFT) at 75%, ~22 h left.
+
+## 2026-12-18 (afternoon): 0.6B validation of the recipe proposal (user go-ahead)
+
+Same as `q06-el-hydra` (init `q06-sft-m3-reord`, teacher `q06-sft-dense576`, 0.5 epoch, levels 576/144/36/9) except
+the two proposed changes, so the comparison isolates them: widths {0.5, 0.625, 0.75, 0.875, 1} (0.25 dropped) and
+`--p_uniform_narrow 0` (every narrow point at w_p = 1).
+
+| Job | What | Node | Depends on |
+| --- | --- | --- | --- |
+| **28816** | elastic `q06-el-hydra-r2`, started 14:48, ~20 h (pilot took 20.4 h) | node206 1 x A40 | none |
+| **28817** | fidelity N = 576 and 36, points 1/0.875, 1/0.75, 1/0.625, 1/0.5, 1/0.25 | A40, not node205 | afterok 28816 |
+| **28818** | short-answer sweep, full point at N = 576/144/36 (`experiments/pilot_eval/q06_recipe_v2.txt`) | any GPU, not node205 | afterok 28816 |
+
+Pass criteria: KL at 1/0.5 below q06-el-hydra's 0.604 and at 1/0.75 below 0.241; full point within 1 avg point of
+q06-el-hydra (54.60 / 52.35 / 49.21). 1/0.25 is untrained here, for reference only.

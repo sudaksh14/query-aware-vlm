@@ -1,0 +1,6 @@
+# 0.6B validation of the 1.7B recipe proposal (2026-12-18): HydraLLM, widths {0.5..1} in eighths, w_p = 1 only.
+# Full point at the three deployed budgets: is the full model kept (vs q06-el-hydra / q06-sft-m3 at the same N)?
+# CKPT N W_P W_D [EXTRA_ARGS]
+q06-el-hydra-r2 576 1.0 1.0
+q06-el-hydra-r2 144 1.0 1.0
+q06-el-hydra-r2 36 1.0 1.0
