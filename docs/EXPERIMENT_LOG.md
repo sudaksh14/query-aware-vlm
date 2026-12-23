@@ -1005,7 +1005,7 @@ r2 fidelity, KL / top-1 agreement / share of descriptions at the length cap:
 | **28827** | **1.7B elastic `q17-el-hydra`**: teacher gate, then 2599 steps | node205 | 28823, 28826 |
 | 28828 | fidelity of q17-el-hydra, N = 576 / 36, w_d 0.75 / 0.5 / 0.25 | A40 | 28827 |
 | 28829 | short answers of q17-el-hydra, full point at 576 / 144 / 36 | any but node205 | 28827 |
-| 28830 | Gemma 3n phase-asymmetric fidelity, 1000 images | node206 | 28824 |
+| 28830 | Gemma 3n phase-asymmetric fidelity, 1000 images | node206 | 28824 (`afterany`) |
 | 28831 | layer sensitivity of q06-el-hydra: w_d = 0.5 in 4 layers at a time (`fidelity_layers/`) | node206 | none |
 
 **Results the same afternoon:**
@@ -1015,7 +1015,8 @@ r2 fidelity, KL / top-1 agreement / share of descriptions at the length cap:
 - **28826** smoke OK: 12 steps in 8.2 min (41 s/step, so ~30 h for 2599 steps), checkpoint with trained CLIP saved
   (`checkpoints/smoke_el_q17`, can be deleted). 28827's time limit set to 80 h.
 - **28824**: Gemma tests and downloads OK; the released E2B-it equals the E2B slice of E4B-it, 720/720 layer tensors.
-  The 2-image run on CPU was still going at the time of writing; 28830 starts only if it succeeds.
+  The 2-image run on CPU was still going at the time of writing; 28830 runs once it ends, whatever
+  its result (`afterany`): CPU bf16 is slow, and 28830 repeats the weight check itself.
 
 **Paired statistics:** new `experiments/pilot_eval/fidelity_compare.py A B`. The `samples.jsonl` files of r1 and r2 stay on
 DAS-6 (`eval_logs/`, ~6 MB each); only the summaries are in git.
