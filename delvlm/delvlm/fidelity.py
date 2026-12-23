@@ -19,7 +19,7 @@ Per point:
 
   python -m delvlm.fidelity --ckpt <dir> --n_vis 576 --out <dir> [--n_images 1000] [--bs 8]
 Attribution diagnostic: a point may carry an axes suffix, "1.0/0.5:ffn" (only the FFN narrows, all heads stay) or
-"1.0/0.5:attn" (only the heads narrow); --tf_only skips the free runs (reference + teacher-forced pass only).
+"1.0/0.5:attn" (only the heads narrow), or a layer range, "1.0/0.5@0-3" (only layers 0 to 3 narrow); --tf_only skips the free runs (reference + teacher-forced pass only).
 Writes <out>/samples.jsonl (per image, every point) and <out>/summary.json.
 """
 from __future__ import annotations
@@ -77,9 +77,12 @@ AXES = ("attn", "ffn")
 
 
 def parse_points(s: str):
-    """'1.0/0.5,0.5/0.5,1.0/0.5:ffn' -> [(1.0, 0.5, ('attn', 'ffn')), (0.5, 0.5, ...), (1.0, 0.5, ('ffn',))]"""
+    """'1.0/0.5,1.0/0.5:ffn,1.0/0.5@0-3' -> [(1.0, 0.5, ('attn', 'ffn'), None), (1.0, 0.5, ('ffn',), None),
+    (1.0, 0.5, ('attn', 'ffn'), range(0, 4))]: (w_p, w_d, narrowed axes, narrowed layers or None = all)"""
     pts = []
     for tok in s.split(","):
+        tok, _, lay = tok.partition("@")
+        layers = range(int(lay.split("-")[0]), int(lay.split("-")[1]) + 1) if lay else None
         wpd, _, ax = tok.partition(":")
         wp, wd = (float(x) for x in wpd.split("/"))
         if wd > wp + 1e-6:
@@ -87,12 +90,13 @@ def parse_points(s: str):
         axes = tuple(sorted(ax.split("+"))) if ax else AXES
         if not set(axes) <= set(AXES):
             raise ValueError(f"{tok}: axes must be among {AXES}")
-        pts.append((wp, wd, axes))
+        pts.append((wp, wd, axes, layers))
     return pts
 
 
-def key(wp: float, wd: float, axes=AXES) -> str:
-    return f"{wp:g}/{wd:g}" + ("" if tuple(axes) == AXES else ":" + "+".join(axes))
+def key(wp: float, wd: float, axes=AXES, layers=None) -> str:
+    return f"{wp:g}/{wd:g}" + ("" if tuple(axes) == AXES else ":" + "+".join(axes)) + \
+        (f"@{layers[0]}-{layers[-1]}" if layers else "")
 
 
 # ---------------------------------------------------------------- run
@@ -166,12 +170,12 @@ def main():
     timing = {"reference": t_ref}
 
     # free run
-    runs = [("floor", 1.0, 1.0, a.floor_bs, AXES)] if a.floor_bs and not a.tf_only else []
-    runs += [] if a.tf_only else [(key(wp, wd, ax), wp, wd, a.bs, ax) for wp, wd, ax in points]
-    for name, wp, wd, bs, ax in runs:
-        model.width_ctl.axes = frozenset(ax)
+    runs = [("floor", 1.0, 1.0, a.floor_bs, AXES, None)] if a.floor_bs and not a.tf_only else []
+    runs += [] if a.tf_only else [(key(*p), p[0], p[1], a.bs, p[2], p[3]) for p in points]
+    for name, wp, wd, bs, ax, lay in runs:
+        model.width_ctl.axes, model.width_ctl.layers = frozenset(ax), lay
         gen, dt = run_gen(wp, wd, bs)
-        model.width_ctl.axes = frozenset(AXES)
+        model.width_ctl.axes, model.width_ctl.layers = frozenset(AXES), None
         timing[name] = dt
         for i, v in gen.items():
             txt = tok.decode(v, skip_special_tokens=True).strip()
@@ -199,14 +203,14 @@ def main():
             r = model(ids, lab, pix, has, n_vis=n, return_logits=True)
             counts = r["select"].sum(1).tolist()
             ref_l = torch.split(r["logits"], counts)
-            for wp, wd, ax in points:
-                model.width_ctl.axes = frozenset(ax)
+            for wp, wd, ax, lay in points:
+                model.width_ctl.axes, model.width_ctl.layers = frozenset(ax), lay
                 c = model(ids, lab, pix, has, n_vis=n, return_logits=True, prefill_width=[wp] * len(chunk),
                           decode_width=[wd] * len(chunk), final_answer_start=fas)
-                model.width_ctl.axes = frozenset(AXES)
+                model.width_ctl.axes, model.width_ctl.layers = frozenset(AXES), None
                 for b, (lr, lc) in enumerate(zip(ref_l, torch.split(c["logits"], counts))):
                     kl, top1 = token_kl(lr, lc)
-                    rec[chunk[b]]["points"].setdefault(key(wp, wd, ax), {}).update(
+                    rec[chunk[b]]["points"].setdefault(key(wp, wd, ax, lay), {}).update(
                         kl=float(kl.mean()), top1=float(top1.mean()))
             model.width_ctl.widths = None
     timing["teacher_forced"] = time.time() - t0

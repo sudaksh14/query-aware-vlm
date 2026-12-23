@@ -91,3 +91,22 @@ def test_single_axis_masking(axes):
         if "ffn" in axes:
             layer.mlp.down_proj.weight[:, spec.ffn(w):] = 0
     assert torch.allclose(got, ref(ids).logits, atol=1e-5)
+
+
+@torch.no_grad()
+def test_layer_range_masking():
+    """Layer-sensitivity diagnostic: narrowing only layer 1 == zeroing the inactive columns of layer 1 only."""
+    m = tiny_qwen3()
+    spec = WidthSpec.from_config(m.config)
+    ctl = TokenWidthController(m)
+    ctl.layers = range(1, 2)
+    ids = torch.randint(0, 97, (2, 12), device=DEV)
+    with ctl.width(torch.full(ids.shape, 0.5, device=DEV)):
+        got = m(ids).logits
+    ctl.remove()
+    ref = tiny_qwen3()
+    assert not torch.allclose(got, ref(ids).logits, atol=1e-3)
+    layer = ref.model.layers[1]
+    layer.self_attn.o_proj.weight[:, spec.heads(0.5) * spec.head_dim:] = 0
+    layer.mlp.down_proj.weight[:, spec.ffn(0.5):] = 0
+    assert torch.allclose(got, ref(ids).logits, atol=1e-5)

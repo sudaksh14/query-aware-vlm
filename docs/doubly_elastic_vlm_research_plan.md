@@ -2,7 +2,7 @@
 
 Dec 8, 2026 · @Sudaksh
 
-> **Revisions:** [8 December](plan_revision_2026-12-08.md) (PDF comments, recipe) and [10 December](plan_revision_2026-12-10.md) (inference pipeline after the Orin measurements: prefill always at full width with N per query, width elastic at decode only; N = 9 dropped, so the grid is 3 x 4; G2 and the encoder-swap rule restated; batch-1 scope). Lines changed on 10 December are marked with that revision.
+> **Revisions:** [8 December](plan_revision_2026-12-08.md) (PDF comments, recipe) and [10 December](plan_revision_2026-12-10.md) (inference pipeline after the Orin measurements: prefill always at full width with N per query, width elastic at decode only; N = 9 dropped, so the grid is 3 x 4; G2 and the encoder-swap rule restated; batch-1 scope). Lines changed on 10 December are marked with that revision. [23 December](results_2026-12-23.md): results so far, widths for the 1.7B run, "widening needs a re-prefill" limited to head-elastic models, the Gemma 3n test.
 
 ## Summary and recommendation
 

@@ -955,3 +955,67 @@ the two proposed changes, so the comparison isolates them: widths {0.5, 0.625, 0
 
 Pass criteria: KL at 1/0.5 below q06-el-hydra's 0.604 and at 1/0.75 below 0.241; full point within 1 avg point of
 q06-el-hydra (54.60 / 52.35 / 49.21). 1/0.25 is untrained here, for reference only.
+
+## 2026-12-23: recipe validation, 1.7B Stage 1 trained, next chain queued; Gemma 3n test
+
+Reading and decisions: [results_2026-12-23.md](results_2026-12-23.md).
+
+**Finished since 18 December (no tracebacks, final checkpoints on DAS-6):**
+- **28816** `q06-el-hydra-r2`, 20.4 h, mean train loss 1.601. **28817** fidelity N = 576 / 36. **28818** short answers.
+- **28778** `q17-sft-dense576`, 61.9 h (42.9 s/step), mean train loss 1.050.
+- **IvI 338369** `q17-sft-m3`, 21.5 h (14.9 s/step on 2 x RTX 6000 Ada), mean train loss 1.057; copied to DAS-6 by the job.
+
+**r2 against its pass criteria (18 December):**
+
+| Criterion | Result |
+| --- | --- |
+| KL at 1/0.5 below 0.604 | **fail**: 0.613 (paired r2 - r1 +0.008, 95% CI [+0.003, +0.014]) |
+| KL at 1/0.75 below 0.241 | **fail**: 0.244 (+0.002 [-0.000, +0.005]) |
+| Full point within 1 of q06-el-hydra | pass: 54.89 / 52.59 / 49.68 vs 54.60 / 52.35 / 49.21 |
+
+r2 fidelity, KL / top-1 agreement / share of descriptions at the length cap:
+
+| w_d (w_p = 1) | N = 576 | N = 36 |
+| --- | --- | --- |
+| 0.875 | 0.118 / 81.7% / 0% | 0.116 / 81.8% / 0% |
+| 0.75 | 0.244 / 74.1% / 0% | 0.239 / 74.1% / 0% |
+| 0.625 | 0.397 / 67.8% / 1% | 0.389 / 68.0% / 0% |
+| 0.5 | 0.613 / 61.0% / 7% | 0.608 / 60.7% / 8% |
+| 0.25 (untrained) | 3.691 / 17.3% / 85% | 3.874 / 16.7% / 89% |
+
+**Code.**
+- `TokenWidthController.layers` and the `fidelity.py` suffix `1.0/0.5@0-3`: narrow only a range of layers. New test
+  `test_layer_range_masking`.
+- `scripts/stagetest_cpu_das6.sh`: the full test suite on a CPU node, one process per file. Staged tree **54/54**
+  (28825), then promoted. Staging copy: `/var/scratch/skalra/qavlm/staging_1223`.
+- `experiments/main_q17/`: evaluation lists, teacher gate `pick_teacher.py`, launcher `elastic_q17_das6.sh`.
+- `experiments/gemma3n/`: `nested.py` runs any published MatFormer slice of E4B in place, with different slices for
+  prompt and answer; `nested_fidelity.py` is the fidelity protocol on it. `test_nested.py` 5/5 (in 28824): equal to
+  standalone sliced models, and one masked pass = prefill then decode, both when narrowing and when widening.
+
+**Submitted on DAS-6** (207 and 208 are held by another user's open shells, so evaluations go to node206):
+
+| Job | What | Node | Depends on |
+| --- | --- | --- | --- |
+| 28821 | reorder `q17-sft-m3` -> `q17-sft-m3-reord` | node205 | done 15:59 |
+| 28822 | fidelity of q06-el-hydra (r1) at the untrained widths 0.875 / 0.625, N = 576 and 36, teacher-forced only (`fidelity_interp/`) | node206 | none |
+| 28823 | 1.7B Stage-1 short answers: dense576 at 576; m3 at 576 / 144 / 36 | node206 | none |
+| 28824 | Gemma 3n: tests, download of E4B-it and E2B-it, 2-image check on CPU | fatq | none |
+| 28826 | smoke: 1.7B elastic, 12 steps, 2 x A40 | node205 | none |
+| **28827** | **1.7B elastic `q17-el-hydra`**: teacher gate, then 2599 steps | node205 | 28823, 28826 |
+| 28828 | fidelity of q17-el-hydra, N = 576 / 36, w_d 0.75 / 0.5 / 0.25 | A40 | 28827 |
+| 28829 | short answers of q17-el-hydra, full point at 576 / 144 / 36 | any but node205 | 28827 |
+| 28830 | Gemma 3n phase-asymmetric fidelity, 1000 images | node206 | 28824 |
+| 28831 | layer sensitivity of q06-el-hydra: w_d = 0.5 in 4 layers at a time (`fidelity_layers/`) | node206 | none |
+
+**Results the same afternoon:**
+- **28822**, r1 at N = 576, KL / top-1: 0.875 (untrained) 0.163 / 78.2%; 0.75 0.241 / 74.2%; 0.625 (untrained)
+  0.533 / 62.1%; 0.5 0.604 / 60.8%. r2, trained on them, has 0.118 and 0.397. Untrained in-between widths are 34 to 39%
+  worse than trained ones. N = 36 still running at the time of writing.
+- **28826** smoke OK: 12 steps in 8.2 min (41 s/step, so ~30 h for 2599 steps), checkpoint with trained CLIP saved
+  (`checkpoints/smoke_el_q17`, can be deleted). 28827's time limit set to 80 h.
+- **28824**: Gemma tests and downloads OK; the released E2B-it equals the E2B slice of E4B-it, 720/720 layer tensors.
+  The 2-image run on CPU was still going at the time of writing; 28830 starts only if it succeeds.
+
+**Paired statistics:** new `experiments/pilot_eval/fidelity_compare.py A B`. The `samples.jsonl` files of r1 and r2 stay on
+DAS-6 (`eval_logs/`, ~6 MB each); only the summaries are in git.

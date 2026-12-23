@@ -1,0 +1,7 @@
+# 1.7B Stage 1 (G1 at main scale + the teacher gate of elastic_q17_das6.sh), short-answer group, batch 1, bf16.
+# q17-sft-dense576: frozen CLIP, 576 tokens only. q17-sft-m3: trained CLIP, one random scale of 576/144/36 per sample.
+# CKPT N W_P W_D [EXTRA_ARGS]
+q17-sft-dense576 576 1.0 1.0
+q17-sft-m3 576 1.0 1.0
+q17-sft-m3 144 1.0 1.0
+q17-sft-m3 36 1.0 1.0

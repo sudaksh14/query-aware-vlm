@@ -1,0 +1,5 @@
+# 1.7B elastic run: is the full point kept at the three deployed budgets (vs q17-sft-m3 at the same N)?
+# CKPT N W_P W_D [EXTRA_ARGS]
+q17-el-hydra 576 1.0 1.0
+q17-el-hydra 144 1.0 1.0
+q17-el-hydra 36 1.0 1.0

@@ -72,9 +72,14 @@ class TokenWidthController:
         # which sub-blocks a narrow width narrows; training and deployment use both. A subset is a diagnostic
         # (attribution of the quality loss: heads-only vs FFN-only narrowing, EXPERIMENT_LOG 2026-12-17).
         self.axes = frozenset({"attn", "ffn"})
+        # layers a narrow width narrows (None = all, as in training and deployment); a range is the layer-sensitivity
+        # diagnostic (EXPERIMENT_LOG 2026-12-23).
+        self.layers: Optional[range] = None
+        self._layer_of = {}
         self._cache = {}
         self._handles = []
-        for layer in _decoder_layers(llm):
+        for i, layer in enumerate(_decoder_layers(llm)):
+            self._layer_of[layer.self_attn.o_proj] = self._layer_of[layer.mlp.down_proj] = i
             self._handles.append(layer.self_attn.o_proj.register_forward_pre_hook(self._attn_hook))
             self._handles.append(layer.mlp.down_proj.register_forward_pre_hook(self._ffn_hook))
 
@@ -116,15 +121,18 @@ class TokenWidthController:
     def _active(self, x):
         return self.widths is not None and x.dim() == 3 and self.widths.shape == x.shape[:2]
 
+    def _narrows(self, module, axis):
+        return axis in self.axes and (self.layers is None or self._layer_of[module] in self.layers)
+
     def _attn_hook(self, module, args):
         x = args[0]
-        if "attn" not in self.axes or not self._active(x):
+        if not self._narrows(module, "attn") or not self._active(x):
             return None
         return (x * self._masks(x)[0],) + tuple(args[1:])
 
     def _ffn_hook(self, module, args):
         x = args[0]
-        if "ffn" not in self.axes or not self._active(x):
+        if not self._narrows(module, "ffn") or not self._active(x):
             return None
         return (x * self._masks(x)[1],) + tuple(args[1:])
 

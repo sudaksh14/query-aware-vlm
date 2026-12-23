@@ -60,7 +60,7 @@ for c in ["q06-sft-m3", "q06-sft-m3full", "q06-sft-m3ssa", "q06-sft-m3one", "q06
             cells.append(f"N{n}: {d:+.2f}" + ("" if lim is None else (" ok" if d >= -lim else " FAIL")))
     print(f"- {c}: " + "; ".join(cells))
 # elastic runs: full point across N, and the uniform half-width subnet
-EL = ["q06-el-nemotron", "q06-el-hydra", "q06-el-sandwich", "q06-el-nemotron-noreorder"]
+EL = ["q06-el-nemotron", "q06-el-hydra", "q06-el-hydra-r2", "q06-el-sandwich", "q06-el-nemotron-noreorder"]
 show("Stage 2: elastic runs (delta vs the M3 init q06-sft-m3 at the same N)",
      [(c, n, 1.0, 1.0) for c in EL for n in [576, 144, 36]] + [(c, 576, 0.5, 0.5) for c in EL],
      lambda k: ("q06-sft-m3", k[1], 1.0, 1.0))

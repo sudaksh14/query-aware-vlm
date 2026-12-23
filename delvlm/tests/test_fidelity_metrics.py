@@ -2,7 +2,7 @@
 import pytest
 import torch
 
-from delvlm.fidelity import parse_points, rouge_l, token_kl
+from delvlm.fidelity import key, parse_points, rouge_l, token_kl
 
 
 def test_rouge_l():
@@ -27,8 +27,10 @@ def test_token_kl_zero_on_identical_and_positive_otherwise():
 
 def test_parse_points_rejects_widening():
     both = ("attn", "ffn")
-    assert parse_points("1.0/0.5,0.5/0.5") == [(1.0, 0.5, both), (0.5, 0.5, both)]
-    assert parse_points("1.0/0.5:ffn,1.0/0.25:attn") == [(1.0, 0.5, ("ffn",)), (1.0, 0.25, ("attn",))]
+    assert parse_points("1.0/0.5,0.5/0.5") == [(1.0, 0.5, both, None), (0.5, 0.5, both, None)]
+    assert parse_points("1.0/0.5:ffn,1.0/0.25:attn") == [(1.0, 0.5, ("ffn",), None), (1.0, 0.25, ("attn",), None)]
+    (p,) = parse_points("1.0/0.5@4-7")
+    assert p == (1.0, 0.5, both, range(4, 8)) and key(*p) == "1/0.5@4-7"
     with pytest.raises(ValueError):
         parse_points("1.0/0.5:residual")
     with pytest.raises(ValueError):
