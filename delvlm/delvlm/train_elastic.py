@@ -52,6 +52,7 @@ class ElasticTrainer(Trainer):
         self.grid = [(n, w) for n in ecfg["levels"] for w in ecfg["widths"]]
         self.full = (max(ecfg["levels"]), max(ecfg["widths"]))
         self._moved = False
+        self._by_point = {}
 
     # ---------------------------------------------------------------- sampling
     def _wp(self, wd):
@@ -97,11 +98,36 @@ class ElasticTrainer(Trainer):
         kd = kd_loss(out["logits"], t, self.e["T"]) if out["logits"].numel() else out["loss"] * 0
         loss = self.e["kd_weight"] * kd + self.e["ce_weight"] * out["loss"]
         logs = {"kd": kd.item(), "ce": out["loss"].item()}
+        if self.model.training:
+            self._record(pts, logs["ce"], logs["kd"])
         if self.state.global_step % self.args.logging_steps == 0 and self.model.training:
             self._last = logs
         return (loss, None) if return_outputs else loss
 
+    def _record(self, pts, ce, kd):
+        """Add one micro-batch to the running loss of its operating point. Only where the whole micro-batch shares one
+        point (hydra sampler): the other samplers mix points inside one loss, which cannot be split afterwards."""
+        if len(set(pts)) == 1:
+            s = self._by_point.setdefault(pts[0], [0.0, 0.0, 0])
+            s[0] += ce; s[1] += kd; s[2] += 1
+
+    def _point_logs(self):
+        """Mean CE and KD per decode width (ce_w0.5, kd_w0.5, n_w0.5) and per token level (ce_N36, ...) since the last
+        call; n = micro-batches of this rank. Widths and levels not drawn in the window are absent."""
+        out = {}
+        for axis, name in ((1, "w"), (0, "N")):
+            for v in sorted({p[axis] for p in self._by_point}):
+                rows = [s for p, s in self._by_point.items() if p[axis] == v]
+                n = sum(s[2] for s in rows)
+                out[f"ce_{name}{v}"] = round(sum(s[0] for s in rows) / n, 4)
+                out[f"kd_{name}{v}"] = round(sum(s[1] for s in rows) / n, 4)
+                out[f"n_{name}{v}"] = n
+        self._by_point = {}
+        return out
+
     def log(self, logs, *a, **kw):
+        if "loss" in logs:
+            logs = dict(logs, **self._point_logs())
         if getattr(self, "_last", None):
             logs = dict(logs, **self._last)
         super().log(logs, *a, **kw)

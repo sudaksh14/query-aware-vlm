@@ -1,0 +1,4 @@
+# Full model after the learning-rate test, short answers (compare: r1 54.60 / 52.35 / 49.21). CKPT N W_P W_D
+q06-el-hydra-lr1e-4 576 1.0 1.0
+q06-el-hydra-lr1e-4 144 1.0 1.0
+q06-el-hydra-lr1e-4 36 1.0 1.0

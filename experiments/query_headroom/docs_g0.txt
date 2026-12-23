@@ -1,0 +1,8 @@
+# G0 on benchmarks that need to read: ChartQA and DocVQA at every N, full width (GROUP=docs TASKS=chartqa,docvqa_val)
+# CKPT N W_P W_D
+q17-sft-m3 576 1.0 1.0
+q17-sft-m3 144 1.0 1.0
+q17-sft-m3 36 1.0 1.0
+q06-sft-m3full 576 1.0 1.0
+q06-sft-m3full 144 1.0 1.0
+q06-sft-m3full 36 1.0 1.0

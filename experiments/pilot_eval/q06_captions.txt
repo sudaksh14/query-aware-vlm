@@ -1,0 +1,6 @@
+# Task score of the decode-width axis (roadmap G1 on width): caption CIDEr with full-width prefill.
+# GROUP=longans TASKS=coco2017_cap_val,nocaps_val      CKPT N W_P W_D
+q06-el-hydra 576 1.0 1.0
+q06-el-hydra 576 1.0 0.5
+q06-el-hydra 576 1.0 0.75
+q06-el-hydra 576 1.0 0.25

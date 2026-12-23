@@ -1020,3 +1020,48 @@ r2 fidelity, KL / top-1 agreement / share of descriptions at the length cap:
 
 **Paired statistics:** new `experiments/pilot_eval/fidelity_compare.py A B`. The `samples.jsonl` files of r1 and r2 stay on
 DAS-6 (`eval_logs/`, ~6 MB each); only the summaries are in git.
+
+## 2026-12-23 (evening): 1.7B Stage-1 scores, controller headroom on the token axis, literature recipes
+
+Reading: [results_2026-12-23.md](results_2026-12-23.md) §8; [elastic_training_literature.md](elastic_training_literature.md).
+
+- **28823** short answers, average (GQA, POPE F1, SQA-img, TextVQA, MME-P/20): dense576 60.06; q17-sft-m3 61.15 at 576,
+  59.71 at 144, 56.76 at 36. **G1 passes** (+1.10 / -0.34 / -3.29 against -1 / -2 / -5).
+- **28827** `q17-el-hydra` started 21:47 on node205; gate log: `teacher = q17-sft-m3`.
+- **28822** finished: r1 at N = 36, KL 0.163 / 0.239 / 0.531 / 0.601 at 0.875 / 0.75 / 0.625 / 0.5, equal to N = 576
+  within 1%. The two axes are independent in r1 as well.
+- **28824** finished 18:26: the 2-image CPU run of Gemma 3n works end to end. **28830** (1000 images) started 21:47 on node206.
+- **Headroom analysis** (`experiments/query_headroom/`, CPU, fatq, env delvlm-eval; output
+  `results/query_headroom/<run>__from_<other>.json`; 4 unit tests pass):
+
+| Job | Run | N chosen from | State |
+| --- | --- | --- | --- |
+| 28832, 28833 | q06-sft-m3full | itself; q06-sft-m3 | done, first version of the script |
+| **28835** | q06-sft-m3full | q06-sft-m3, with the roadmap's stable oracle | done |
+| **28834** | q17-sft-m3 | q06-sft-m3full | done |
+
+- Training-loss curves of the 0.6B elastic runs (from `trainer_state.json`): flat from about halfway for the sandwich and both
+  HydraLLM-style runs. Loss per width is not logged; add it before the next elastic run.
+
+**Submitted at 22:05 to 22:10 (user go-ahead).** Free at that time: DAS-6 node207 and node208. IvI's last free GPU went to
+another user minutes earlier. hipster `--test-only`: 8 January (1 x L4), 12 March (1 x RTX 6000), so nothing was sent there.
+
+| Job | What | Node | Depends on |
+| --- | --- | --- | --- |
+| 28836 | full test suite of the new trainer (`staging_1223b`) on CPU: **57/57**, then promoted | fatq | done |
+| 28837 | DocVQA download (validation 5349, test 5188) | fatq | done |
+| 28841 | headroom script after its extension, q17-sft-m3: same numbers as 28834 | fatq | done |
+| 28831 | layer sensitivity, moved from node206 to node207 | node207 | running |
+| **28838** | captions (COCO-2017 val, NoCaps val; CIDEr), q06-el-hydra, N = 576, w_p = 1, w_d 1 / 0.75 / 0.5 / 0.25 | node208 | running |
+| **28839** | ChartQA and DocVQA val, q17-sft-m3 and q06-sft-m3full at N = 576 / 144 / 36 (`eval_logs/<ckpt>/docs/`) | node207 | 28831 |
+| 28842 | headroom of q17-sft-m3 with all seven benchmarks (`..._docs.json`) | fatq | 28839 |
+| 28840 | captions of q17-el-hydra at the four decode widths | any but node205 | 28827 |
+| **28843** | **learning-rate test `q06-el-hydra-lr1e-4`**: r1's command plus `--lr 1e-4`; 12-step smoke first | node206 | 28830 (`afterany`) |
+| 28844, 28845 | its fidelity (N = 576, 36) and short answers (576 / 144 / 36) | any but node205 | 28843 |
+| **IvI 345843** | **length test `q06-el-hydra-2ep-lr<LR>`**: r1's command for 2 epochs; LR from `experiments/lr_length/LR` at start, else 2e-5 | ivi-cn032, 1 GPU | none; worst-case start 29 January |
+
+- **To do when 28843 is evaluated:** write the better learning rate to `~/QueryAwareVLM/experiments/lr_length/LR` on IvI.
+- Code: `train_elastic.py` logs mean CE and KD per decode width and per N every 10 steps (HydraLLM-style sampler only; it
+  does not touch the sampling random numbers). New launcher `delvlm/scripts/elastic_ivi.sh`.
+- 28827 runs at 50 to 55 s per step in its first 25 steps, slower than the smoke test's 41 s: 36 to 39 h instead of 30 h, within
+  its 80 h limit.
